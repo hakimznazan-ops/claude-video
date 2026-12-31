@@ -1,5 +1,9 @@
 import React from 'react';
 import {Composition, registerRoot} from 'remotion';
-import {Main} from './Video';
-import {EDIT} from './lib';
-registerRoot(() => <Composition id="Main" component={Main} width={1080} height={1920} fps={EDIT.fps} durationInFrames={EDIT.total} defaultProps={{guides: false}} />);
+import {Edit} from './Edit';
+import {VIDEOS} from './videos';
+
+const comps = VIDEOS.map((v) => ({v, Comp: ({guides}: {guides: boolean}) => <Edit v={v} guides={guides} />}));
+registerRoot(() => <>{comps.map(({v, Comp}) => (
+  <Composition key={v.id} id={v.id} component={Comp} width={1080} height={1920} fps={v.edit.fps} durationInFrames={v.edit.total} defaultProps={{guides: false}} />
+))}</>);

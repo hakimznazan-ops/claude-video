@@ -1,14 +1,15 @@
 # claude-video
 
-Edit Remotion 1080x1920 untuk TikTok / IG Reels.
+Template Remotion untuk video TikTok / IG Reels (1080x1920).
 
-    npm install
-    scripts/fetch-assets.sh <footage.mov> <workdir>
-    python3 scripts/build-edit.py <workdir>   # potongan, kapsyen, suara, muzik
-    npm run studio                            # edit interaktif
-    npm run preview                           # out/preview.mp4 (720p)
-    npm run final                             # out/final.mp4 (1080p)
+**Video baru:** buka session Claude baru pada repo ini, bagi link Drive ("Anyone with the link") dan tulis "edit video ni". Aliran kerja ada dalam `.claude/skills/edit-video/SKILL.md`.
 
-- `scripts/build-edit.py`: senarai potongan (`SEGS`), pembetulan transkrip (`FIX`), pecahan kapsyen (`PH`)
-- `src/beats.tsx`: motion graphics, ditambat pada masa footage asal melalui `T(saat)`
-- `src/Video.tsx`: klip, kapsyen, SFX, muzik. Prop `guides` papar safe zone.
+    scripts/setup.sh
+    scripts/ingest.sh <slug> <link|fail>
+    .venv/bin/python scripts/build-edit.py <slug>   # selepas tulis plan.json
+    scripts/new-video.sh <slug>
+    npm run studio
+    npm run preview -- <slug>                       # tambah --final untuk 1080p
+
+- `src/Edit.tsx`, `src/lib.tsx`: gaya dan enjin yang dikongsi
+- `src/videos/<slug>/`: potongan, kapsyen dan grafik setiap video

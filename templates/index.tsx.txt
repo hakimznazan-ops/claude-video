@@ -1,0 +1,21 @@
+import React from 'react';
+import {useCurrentFrame} from 'remotion';
+import {Beat, C, Sfx, Slab, VideoDef, timeline} from '../../lib';
+import edit from './edit.json';
+
+const T = timeline(edit);
+const START = edit.segs[0].src;
+
+/** Hook. Ganti dengan grafik yang ikut isi video ini. */
+const Hook: React.FC = () => {
+  useCurrentFrame();
+  return <Beat from={0} to={edit.segs[0].dur}>
+    <Slab at={-6} x={70} y={800} bg={C.yellow} fg={C.ink} size={92}>HOOK</Slab>
+  </Beat>;
+};
+
+const Beats: React.FC = () => <><Hook /></>;
+
+const sfx: Sfx[] = [['m2903', T(START) + 6, 0.91, 0.3]];
+
+export const video: VideoDef = {id: '__SLUG__', edit, Beats, sfx};

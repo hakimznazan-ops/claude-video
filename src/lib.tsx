@@ -1,16 +1,20 @@
 import React from 'react';
 import {Easing, interpolate, spring, useCurrentFrame, continueRender, delayRender, staticFile} from 'remotion';
-import edit from './edit.json';
 
-export const EDIT = edit;
-/** Masa dalam footage asal (saat) -> frame dalam edit. */
-export const T = (src: number) => {
+export type Word = {t: string; fr: number; to: number; key: boolean};
+export type EditData = {fps: number; total: number; segs: {src: number; from_: number; dur: number}[]; caps: Word[][]};
+/** [fail sfx, frame hentakan, saat puncak dalam fail, volume] */
+export type Sfx = [string, number, number, number];
+export type VideoDef = {id: string; edit: EditData; Beats: React.FC; sfx: Sfx[]; zoom?: number[]; musicVolume?: number};
+
+/** Masa dalam footage asal (saat) -> frame dalam edit. Ralat jika saat itu telah dipotong. */
+export const timeline = (edit: EditData) => (src: number) => {
   const s = edit.segs.find((g) => src >= g.src - 0.001 && src <= g.src + g.dur / edit.fps + 0.001);
   if (!s) throw new Error(`Masa ${src}s telah dipotong`);
   return Math.round(s.from_ + (src - s.src) * edit.fps);
 };
 
-// Warna diambil dari shot: kemeja maroon, singlet putih, beg kuning.
+// Gaya jenama (asal: kemeja maroon, singlet putih, beg kuning).
 export const C = {ink: '#2A1018', maroon: '#6E2F40', paper: '#FBF6EE', yellow: '#FFCB1F', red: '#E8432E'};
 // Kesatuan safe zone TikTok + IG Reels pada 1080x1920.
 export const SAFE = {left: 70, right: 150, top: 250, bottom: 480};
@@ -48,3 +52,13 @@ export const Singlet: React.FC<{fill: string; stroke: string; w: number; sw?: nu
     <path d="M66 20 L82 20 C82 78 118 78 118 20 L134 20 C132 62 138 82 152 92 L150 180 L50 180 L48 92 C62 82 68 62 66 20 Z" fill={fill} stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeDasharray={dash} />
   </svg>
 );
+
+export const abs = (left: number, top: number, more: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left, top, ...more});
+export const shadow = '0 14px 34px rgba(30,8,16,.35)';
+
+/** Label tebal yang melantun masuk. */
+export const Slab: React.FC<{at: number; x: number; y: number; bg: string; fg: string; size: number; wdth?: number; rot?: number; children: React.ReactNode}> = ({at, x, y, bg, fg, size, wdth = 100, rot = 0, children}) => {
+  const p = usePop(at);
+  if (useCurrentFrame() < at) return null;
+  return <div style={abs(x, y, {...font(size, wdth, 900), background: bg, color: fg, padding: `${size * 0.16}px ${size * 0.24}px ${size * 0.14}px`, borderRadius: 14, boxShadow: shadow, transform: `translateY(${(1 - p) * 70}px) scale(${0.8 + p * 0.2}) rotate(${rot * p}deg)`, transformOrigin: 'left bottom'})}>{children}</div>;
+};

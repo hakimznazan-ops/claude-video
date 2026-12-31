@@ -1,4 +1,8 @@
 node_modules/
+.venv/
 out/
+work/
 public/media/
 public/sfx/
+public/music/
+__pycache__/

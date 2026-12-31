@@ -1,15 +1,10 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
-import {Beat, C, Singlet, T, Tee, ease, font, usePop} from './lib';
+import {Beat, C, Sfx, Singlet, Slab, Tee, VideoDef, abs, ease, font, shadow, timeline, usePop} from '../../lib';
+import edit from './edit.json';
 
-const abs = (left: number, top: number, more: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left, top, ...more});
-const shadow = '0 14px 34px rgba(30,8,16,.35)';
+const T = timeline(edit);
 
-const Slab: React.FC<{at: number; x: number; y: number; bg: string; fg: string; size: number; wdth?: number; rot?: number; children: React.ReactNode}> = ({at, x, y, bg, fg, size, wdth = 100, rot = 0, children}) => {
-  const p = usePop(at);
-  if (useCurrentFrame() < at) return null;
-  return <div style={abs(x, y, {...font(size, wdth, 900), background: bg, color: fg, padding: `${size * 0.16}px ${size * 0.24}px ${size * 0.14}px`, borderRadius: 14, boxShadow: shadow, transform: `translateY(${(1 - p) * 70}px) scale(${0.8 + p * 0.2}) rotate(${rot * p}deg)`, transformOrigin: 'left bottom'})}>{children}</div>;
-};
 
 /** 1. Hook: perut "menonjol" keluar, kemudian ditarik masuk. */
 const Hook: React.FC = () => {
@@ -123,7 +118,7 @@ const Ootd: React.FC = () => {
     <Slab at={snap} x={120} y={1090} bg={C.yellow} fg={C.ink} size={96} wdth={115} rot={-3}>OOTD</Slab>
   </Beat>;
 };
-export const Flash: React.FC = () => <div style={{position: 'absolute', inset: 0, background: '#fff', opacity: interpolate(useCurrentFrame() - T(58.46), [-1, 0, 7], [0, 0.55, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />;
+const Flash: React.FC = () => <div style={{position: 'absolute', inset: 0, background: '#fff', opacity: interpolate(useCurrentFrame() - T(58.46), [-1, 0, 7], [0, 0.55, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />;
 
 /** 9. CTA: harga + beg kuning. */
 const Cta: React.FC = () => {
@@ -141,4 +136,19 @@ const Cta: React.FC = () => {
   </Beat>;
 };
 
-export const Beats: React.FC = () => <><Hook /><Squeeze /><Size /><Layer /><Pick /><Con /><Fix /><Ootd /><Cta /></>;
+const Beats: React.FC = () => <><Hook /><Squeeze /><Size /><Layer /><Pick /><Con /><Fix /><Ootd /><Cta /><Flash /></>;
+
+const sfx: Sfx[] = [
+  ['m2903', T(59.98), 0.91, 0.32], ['m2358', T(60.36), 0.03, 0.3],
+  ['m1490', T(11.58), 0.71, 0.3], ['m1489', T(13.8), 0.71, 0.36], ['m1485', T(14.2), 0.14, 0.16],
+  ['m1490', T(7.5), 0.71, 0.24], ['m2568', T(7.7), 0, 0.3], ['m2568', T(8.5), 0, 0.3], ['m2364', T(9.24), 0.01, 0.34],
+  ['m2358', T(17.3), 0.03, 0.28], ['m1489', T(19.8), 0.71, 0.32], ['m1120', T(21.5), 0.1, 0.5],
+  ['m3005', T(25.3), 0.03, 0.28], ['m3005', T(26.05), 0.03, 0.3],
+  ['m1485', T(33.54), 0.14, 0.22], ['m2356', T(35.96), 0.05, 0.26], ['m2568', T(37.38), 0, 0.32], ['m2568', T(39.26), 0, 0.32],
+  ['m1490', T(42.3), 0.71, 0.26], ['m2585', T(42.95), 0, 0.26], ['m1490', T(48.3), 0.71, 0.26],
+  ['m1492', T(52.45), 1.08, 0.26], ['m2350', T(52.7), 0.46, 0.2],
+  ['m1430', T(58.46), 0.14, 0.4],
+  ['m3005', T(62.78), 0.03, 0.28], ['m2903', T(63.35), 0.91, 0.3], ['m2358', T(64.04), 0.03, 0.32], ['ding', T(66.26), 0.15, 0.2],
+];
+
+export const video: VideoDef = {id: 'compression-singlet', edit, Beats, sfx, zoom: [1.05, 1, 1, 1.07, 1, 1.09, 1, 1.05, 1, 1.06, 1.07, 1, 1.06, 1.12, 1.03, 1]};
