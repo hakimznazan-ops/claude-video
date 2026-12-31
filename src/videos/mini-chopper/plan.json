@@ -1,0 +1,7 @@
+{
+ "segs": [[29.74, 31.27], [31.27, 33.14], [5.6, 7.24], [7.4, 8.98], [9.24, 12.24], [12.34, 14.42], [14.46, 16.26], [16.34, 17.8], [17.8, 19.7], [0.0, 3.54], [3.54, 5.6], [33.16, 34.72]],
+ "retime": {"19.32": [19.4, 19.62], "29.52": [29.76, 30.0], "33.1": [33.16, 33.28]},
+ "fix": {"30.46": "chopper", "0.38": "akak-akak", "0.74": "", "1.26": "mana-mana", "1.46": "", "3.1": "Simmo", "5.18": "beg", "10.08": "parcel", "11.42": "", "33.88": "Simmo"},
+ "key": ["rosak", "baru", "jimat", "ruang", "simple", "manual", "parcel", "direct", "tahan", "lasak", "puas", "hati", "murah", "on", "top", "rezeki", "simmo", "beg", "kuning"],
+ "phrases": ["Siapa dekat rumah", "chopper dah rosak", "Nak cari yang baru", "Yang lebih", "jimat ruang", "Yang ni memang", "simple nak pakai", "Tak ada", "manual sangat", "Terus dapat parcel", "nak guna direct", "pun senang", "Yang ni memang dia", "tahan lasak sikit eh", "Kita dah pakai", "Memang puas hati", "Walaupun harga dia", "murah", "tapi kualiti dia", "memang on top", "Rezeki akak-akak", "yang mana-mana dapat", "mini chopper", "dari Simmo ni", "harga tak mahal", "mana pun", "kat dalam", "beg kuning", "Kau boleh dapatkan", "yang Simmo"]
+}
