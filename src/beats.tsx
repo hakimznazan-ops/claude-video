@@ -133,6 +133,7 @@ const Cta: React.FC = () => {
   return <Beat from={a} to={99999}>
     <Slab at={a} x={70} y={810} bg={C.paper} fg={C.ink} size={56} wdth={95}>Tak sampai</Slab>
     {f >= pr && <div style={abs(70, 895, {...font(210, 92, 900), background: C.yellow, color: C.ink, padding: '26px 34px 14px', borderRadius: 24, boxShadow: shadow, transform: `scale(${interpolate(p, [0, 1], [1.7, 1])}) rotate(${-3 * p}deg)`, opacity: Math.min(1, p * 2), transformOrigin: 'left center'})}>RM15</div>}
+    {f >= pr + 6 && <div style={abs(70, 1190, {...font(38, 92, 700), background: C.ink, color: C.paper, padding: '12px 18px 10px', borderRadius: 12, opacity: ease(f, pr + 6, pr + 14)})}>Ikut promosi semasa, harga boleh berubah</div>}
     {f >= bag && <svg width={210} height={230} viewBox="0 0 210 230" style={abs(715, 930, {transform: `translateY(${hop}px) scale(${q})`, transformOrigin: 'center bottom', filter: 'drop-shadow(0 12px 18px rgba(30,8,16,.4))'})}>
       <path d="M68 84 V58 A37 37 0 0 1 142 58 V84" fill="none" stroke={C.ink} strokeWidth={13} strokeLinecap="round" />
       <path d="M24 74 H186 L200 218 H10 Z" fill={C.yellow} stroke={C.ink} strokeWidth={9} strokeLinejoin="round" />

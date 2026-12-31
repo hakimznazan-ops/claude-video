@@ -6,10 +6,10 @@ SEGS=[(59.16,60.98),(11.55,16.22),(4.48,11.30),(16.24,17.82),(18.10,20.76),(21.0
 FIX={59.74:"korang punya",12.42:"stretchable",12.76:"",15.66:"boroi",10.34:"Elok",25.5:"t-shirt",25.68:"",26.66:"singlet",
  35.08:"singlet",37.66:"atau",39.26:"warna-warna",39.74:"",48.6:"t-shirt",48.86:"",51.1:"compression",52.62:"elok",54.68:"mana-mana",54.8:"",
  55.1:"yang",55.42:"bagi",64.04:"beg kuning",64.98:"laju-laju",65.18:"",8.5:"60kg",7.7:"165cm"}
-KEY={"beg kuning tu","menonjol","perut","mampat","stretchable","boroi","size","165cm","60kg","m","ngam","inner","luar","kemas","t-shirt","singlet","keburukan","jarang",
+KEY={"xl","menonjol","perut","mampat","stretchable","boroi","size","165cm","60kg","m","ngam","inner","luar","kemas","t-shirt","singlet","keburukan","jarang",
  "terang","bra","hitam","compression","elok","cantik","ootd","rm15","beg kuning","laju-laju","murah","recommend","puas","hati"}
 words=[w for w in json.load(open("scripts/words.json")) if not 2<w["s"]<5.7]
-words+=[dict(w=w,s=s,e=e) for w,s,e in [("pakai",5.0,5.28),("size",5.28,5.44),("apa?",5.44,5.7)]]
+words+=[dict(w=w,s=s,e=e) for w,s,e in [("Kalau",4.5,4.72),("XL",4.72,5.0),("pakai",5.0,5.28),("size",5.28,5.44),("apa?",5.44,5.7)]]
 for w in words: # sempadan perkataan yang whisper regangkan melepasi titik potong
     if w["s"]==43.04: w["e"]=43.15
     if w["s"]==60.98: w["s"],w["e"]=61.36,61.62
@@ -34,7 +34,7 @@ for i,(a,b) in enumerate(SEGS):
     f+=n
 # pecahan frasa ditulis tangan; mesti sepadan dengan perkataan di atas
 PH="""Nak sorok sikit/korang punya perut/yang menonjol tu/Dekat depan ni/dia jenis/stretchable tu/So dia memang akan/bagi mampat/kita punya perut ni/
-Tak nampak/boroi sangat/pakai size apa?/Ambil size/ikut badan korang/Macam aku sekarang ni/tinggi 165cm/berat aku 60kg/aku pakai size M/Memang ngam/
+Tak nampak/boroi sangat/Kalau XL/pakai size apa?/Ambil size/ikut badan korang/Macam aku sekarang ni/tinggi 165cm/berat aku 60kg/aku pakai size M/Memang ngam/
 Elok dekat badan/korang tengok kan/So mana nak pakai/dekat dalam/Sebagai inner/Lepas tu pakai/sarung kat luar/macam ni/Memang nampak/baju kemas/
 Tinggal korang pilih/nak ambil yang t-shirt/ataupun jenis/yang singlet/dia punya keburukan dia/kalau pakai singlet/dia akan nampak/macam ni/
 kalau kau pakai baju/yang jarang/atau pakai baju/yang jenis/warna-warna terang/kalau tak nak pakai/nampak macam bra/kau pakai yang/warna hitam/
