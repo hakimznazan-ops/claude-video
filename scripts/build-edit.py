@@ -7,7 +7,8 @@ plan.json:
   retime         {"mula perkataan": [mula, tamat]} bila whisper regangkan perkataan melepasi potongan
   replace_words  [{range:[a,b], words:[[teks,mula,tamat],...]}] ganti semua perkataan dalam julat
   key            perkataan yang dikuningkan
-  music          id muzik Mixkit (lalai 1190)"""
+  music          id muzik Mixkit (lalai 1190)
+  music_start    saat mula dalam lagu (lalai 0), untuk langkau intro perlahan"""
 import json,os,sys,subprocess,numpy as np,soundfile as sf
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),".."))
 slug=sys.argv[1]; D=f"src/videos/{slug}"; W=f"work/{slug}"; M=f"public/media/{slug}"; FPS=30; SR=48000
@@ -50,7 +51,8 @@ mid=P.get("music",1190); mus=f"public/music/{mid}.mp3"
 if not os.path.exists(mus):
     os.makedirs("public/music",exist_ok=True)
     subprocess.run(["curl","-sfL","-A","Mozilla/5.0","-o",mus,f"https://assets.mixkit.co/music/{mid}/{mid}.mp3"],check=True)
+ms=P.get("music_start",0)
 def ln(i,o,I,extra=""): subprocess.run(["ffmpeg","-v","error","-y","-i",i,"-af",f"{extra}loudnorm=I={I}:TP=-1.5:LRA=7","-ar","48000",o],check=True)
 ln(f"{W}/vraw.wav",f"{M}/voice.wav",-15)
-ln(mus,f"{M}/music.wav",-20,f"atrim=0:{f/FPS+1},equalizer=f=2200:t=o:w=2:g=-5,")
+ln(mus,f"{M}/music.wav",-20,f"atrim={ms}:{ms+f/FPS+1},asetpts=PTS-STARTPTS,equalizer=f=2200:t=o:w=2:g=-5,")
 print(f,f/FPS); print("\n".join(f"{c[0]['fr']/30:.2f} "+" ".join(w['t'] for w in c) for c in caps))

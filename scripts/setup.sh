@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."; mkdir -p public/sfx public/music work
 npm ci --no-fund --no-audit --silent & N=$!
 (python3 -m venv .venv && .venv/bin/pip -q install -r scripts/requirements.txt) & P=$!
-(for i in 1489 1490 1492 1485 1430 1120 2350 2356 2358 2364 2568 2585 2903 3005; do
+(for i in 1489 1490 1492 1485 1430 1120 2350 2356 2358 2364 2568 2585 2903 3005 558 562 563 1993 3109; do
   [ -s public/sfx/m$i.wav ] || curl -sfL -A Mozilla/5.0 -o public/sfx/m$i.wav "https://assets.mixkit.co/active_storage/sfx/$i/$i.wav"
 done
 [ -s public/sfx/ding.wav ] || curl -sfL -o public/sfx/ding.wav https://remotion.media/ding.wav

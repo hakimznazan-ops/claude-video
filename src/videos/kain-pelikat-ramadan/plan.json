@@ -1,0 +1,228 @@
+{
+ "music": 829,
+ "music_start": 2,
+ "segs": [
+  [
+   8.06,
+   11.92
+  ],
+  [
+   5.84,
+   6.72
+  ],
+  [
+   6.98,
+   8.01
+  ],
+  [
+   12.8,
+   17.92
+  ],
+  [
+   18.44,
+   23.38
+  ],
+  [
+   23.54,
+   25.32
+  ],
+  [
+   25.58,
+   28.0
+  ],
+  [
+   28.26,
+   33.24
+  ]
+ ],
+ "replace_words": [
+  {
+   "range": [
+    5.69,
+    7.97
+   ],
+   "words": [
+    [
+     "kain",
+     5.9,
+     6.2
+    ],
+    [
+     "pelikat",
+     6.24,
+     6.68
+    ],
+    [
+     "yang",
+     7.0,
+     7.1
+    ],
+    [
+     "tengah",
+     7.1,
+     7.28
+    ],
+    [
+     "viral",
+     7.28,
+     7.64
+    ],
+    [
+     "sekarang",
+     7.64,
+     7.86
+    ],
+    [
+     "ni",
+     7.86,
+     8.0
+    ]
+   ]
+  },
+  {
+   "range": [
+    9.8,
+    10.25
+   ],
+   "words": [
+    [
+     "RM100",
+     9.95,
+     10.28
+    ]
+   ]
+  },
+  {
+   "range": [
+    11.1,
+    11.9
+   ],
+   "words": [
+    [
+     "RM40",
+     11.16,
+     11.86
+    ]
+   ]
+  },
+  {
+   "range": [
+    20.3,
+    20.81
+   ],
+   "words": [
+    [
+     "tiap-tiap",
+     20.36,
+     20.62
+    ],
+    [
+     "hari",
+     20.62,
+     20.82
+    ]
+   ]
+  },
+  {
+   "range": [
+    17.79,
+    17.85
+   ],
+   "words": []
+  }
+ ],
+ "retime": {
+  "7.98": [
+   8.08,
+   8.24
+  ],
+  "18.04": [
+   18.46,
+   18.64
+  ],
+  "27.8": [
+   28.28,
+   28.42
+  ],
+  "25.3": [
+   25.6,
+   25.72
+  ],
+  "23.34": [
+   23.55,
+   23.78
+  ]
+ },
+ "fix": {
+  "16.92": "cincai-cincai",
+  "17.28": "",
+  "19.52": "terawih",
+  "20.96": "tukar-tukar",
+  "21.14": "kain",
+  "24.72": "Ramadan",
+  "25.72": "mana-mana",
+  "25.8": "",
+  "26.66": "kain pelikat",
+  "29.84": "dalam video",
+  "29.98": ""
+ },
+ "key": [
+  "rm100",
+  "rm40",
+  "4",
+  "8",
+  "viral",
+  "tebal",
+  "elok",
+  "gila",
+  "terawih",
+  "tukar-tukar",
+  "ramadan",
+  "daily",
+  "sesuai",
+  "link",
+  "jimat",
+  "stok"
+ ],
+ "phrases": [
+  "kalau beli",
+  "dekat luar sana",
+  "4 helai ni",
+  "mahu RM100 tau",
+  "yang ini",
+  "tak sampai RM40",
+  "kain pelikat",
+  "yang tengah viral",
+  "sekarang ni",
+  "dia jenis tebal",
+  "ok",
+  "dia punya jahitan",
+  "pun memang elok gila",
+  "bukan jenis yang",
+  "cincai-cincai punya",
+  "nak pakai standby",
+  "untuk terawih",
+  "nak pakai",
+  "tiap-tiap hari",
+  "nak tukar-tukar",
+  "kain pelikat",
+  "tak adalah pakai",
+  "yang sama je",
+  "tiap hari kan",
+  "memang dah tak lama",
+  "nak Ramadan ni",
+  "yang mana-mana",
+  "belum ada lagi",
+  "kain pelikat",
+  "untuk pakai daily",
+  "yang ini memang",
+  "sangat sesuai",
+  "aku letak link",
+  "dalam video ni",
+  "ada lagi stok",
+  "boleh pilih",
+  "Ambil 4",
+  "ataupun 8",
+  "8 lagi jimat"
+ ]
+}
