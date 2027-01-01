@@ -1,0 +1,782 @@
+{
+ "fps": 30,
+ "total": 975,
+ "segs": [
+  {
+   "src": 0.0,
+   "from_": 0,
+   "dur": 286
+  },
+  {
+   "src": 9.933333333333334,
+   "from_": 286,
+   "dur": 63
+  },
+  {
+   "src": 12.433333333333334,
+   "from_": 349,
+   "dur": 160
+  },
+  {
+   "src": 18.033333333333335,
+   "from_": 509,
+   "dur": 91
+  },
+  {
+   "src": 21.4,
+   "from_": 600,
+   "dur": 22
+  },
+  {
+   "src": 28.766666666666666,
+   "from_": 622,
+   "dur": 146
+  },
+  {
+   "src": 37.86666666666667,
+   "from_": 768,
+   "dur": 127
+  },
+  {
+   "src": 33.63333333333333,
+   "from_": 895,
+   "dur": 80
+  }
+ ],
+ "caps": [
+  [
+   {
+    "t": "RM60",
+    "fr": 0,
+    "to": 13.2,
+    "key": true
+   },
+   {
+    "t": "jangan",
+    "fr": 13.2,
+    "to": 27.6,
+    "key": true
+   },
+   {
+    "t": "beli,",
+    "fr": 27.6,
+    "to": 46.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "RM50",
+    "fr": 49.8,
+    "to": 65.4,
+    "key": true
+   },
+   {
+    "t": "jangan",
+    "fr": 65.4,
+    "to": 73.8,
+    "key": true
+   },
+   {
+    "t": "beli",
+    "fr": 73.8,
+    "to": 85.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "sebab",
+    "fr": 85.2,
+    "to": 91.2,
+    "key": false
+   },
+   {
+    "t": "korang",
+    "fr": 91.2,
+    "to": 93.6,
+    "key": false
+   },
+   {
+    "t": "boleh",
+    "fr": 93.6,
+    "to": 97.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "dapat",
+    "fr": 97.8,
+    "to": 103.8,
+    "key": false
+   },
+   {
+    "t": "harga",
+    "fr": 103.8,
+    "to": 118.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "tak",
+    "fr": 118.2,
+    "to": 122.4,
+    "key": false
+   },
+   {
+    "t": "sampai",
+    "fr": 122.4,
+    "to": 136.2,
+    "key": false
+   },
+   {
+    "t": "pun",
+    "fr": 136.2,
+    "to": 147.0,
+    "key": false
+   },
+   {
+    "t": "RM45",
+    "fr": 147.0,
+    "to": 170.4,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "untuk",
+    "fr": 170.4,
+    "to": 181.8,
+    "key": false
+   },
+   {
+    "t": "sehelai",
+    "fr": 181.8,
+    "to": 196.2,
+    "key": false
+   },
+   {
+    "t": "baju",
+    "fr": 196.2,
+    "to": 207.6,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "yang",
+    "fr": 207.6,
+    "to": 211.8,
+    "key": false
+   },
+   {
+    "t": "streetwear",
+    "fr": 211.8,
+    "to": 223.8,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "macam",
+    "fr": 223.8,
+    "to": 229.2,
+    "key": false
+   },
+   {
+    "t": "ni",
+    "fr": 229.2,
+    "to": 233.4,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "kain",
+    "fr": 233.4,
+    "to": 240.0,
+    "key": false
+   },
+   {
+    "t": "cotton",
+    "fr": 240.0,
+    "to": 247.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "230gsm",
+    "fr": 247.8,
+    "to": 270.0,
+    "key": true
+   },
+   {
+    "t": "tebal",
+    "fr": 270.0,
+    "to": 285.0,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "lepas",
+    "fr": 287.1,
+    "to": 301.5,
+    "key": false
+   },
+   {
+    "t": "tu",
+    "fr": 304.2,
+    "to": 307.2,
+    "key": false
+   },
+   {
+    "t": "tak",
+    "fr": 307.2,
+    "to": 312.0,
+    "key": false
+   },
+   {
+    "t": "panas",
+    "fr": 312.0,
+    "to": 348.0,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "design",
+    "fr": 350.4,
+    "to": 356.4,
+    "key": false
+   },
+   {
+    "t": "dia",
+    "fr": 356.4,
+    "to": 360.6,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "semua",
+    "fr": 360.6,
+    "to": 366.6,
+    "key": false
+   },
+   {
+    "t": "cantik",
+    "fr": 366.6,
+    "to": 381.0,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "lepas",
+    "fr": 381.0,
+    "to": 389.4,
+    "key": false
+   },
+   {
+    "t": "tu",
+    "fr": 389.4,
+    "to": 393.6,
+    "key": false
+   },
+   {
+    "t": "kan",
+    "fr": 393.6,
+    "to": 398.4,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "kalau",
+    "fr": 398.4,
+    "to": 403.8,
+    "key": false
+   },
+   {
+    "t": "tengok",
+    "fr": 403.8,
+    "to": 411.0,
+    "key": false
+   },
+   {
+    "t": "kan",
+    "fr": 411.0,
+    "to": 414.6,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "print",
+    "fr": 414.6,
+    "to": 427.2,
+    "key": false
+   },
+   {
+    "t": "dia",
+    "fr": 427.2,
+    "to": 433.2,
+    "key": false
+   },
+   {
+    "t": "ni",
+    "fr": 433.2,
+    "to": 437.4,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "jenis",
+    "fr": 437.4,
+    "to": 447.0,
+    "key": false
+   },
+   {
+    "t": "thermal",
+    "fr": 447.0,
+    "to": 454.8,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "so",
+    "fr": 454.8,
+    "to": 461.4,
+    "key": false
+   },
+   {
+    "t": "tak",
+    "fr": 461.4,
+    "to": 468.0,
+    "key": false
+   },
+   {
+    "t": "mudah",
+    "fr": 468.0,
+    "to": 478.8,
+    "key": false
+   },
+   {
+    "t": "tanggal",
+    "fr": 478.8,
+    "to": 490.8,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "bila",
+    "fr": 490.8,
+    "to": 498.0,
+    "key": false
+   },
+   {
+    "t": "basuh",
+    "fr": 498.0,
+    "to": 508.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "ni",
+    "fr": 509.5,
+    "to": 520.0,
+    "key": false
+   },
+   {
+    "t": "design",
+    "fr": 520.6,
+    "to": 530.2,
+    "key": false
+   },
+   {
+    "t": "belakang",
+    "fr": 530.2,
+    "to": 546.4,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "yang",
+    "fr": 546.4,
+    "to": 557.8,
+    "key": false
+   },
+   {
+    "t": "aku",
+    "fr": 557.8,
+    "to": 562.0,
+    "key": false
+   },
+   {
+    "t": "ambil",
+    "fr": 562.0,
+    "to": 565.6,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "double",
+    "fr": 565.6,
+    "to": 572.2,
+    "key": true
+   },
+   {
+    "t": "side",
+    "fr": 572.2,
+    "to": 579.4,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "punya",
+    "fr": 579.4,
+    "to": 586.0,
+    "key": false
+   },
+   {
+    "t": "design,",
+    "fr": 586.0,
+    "to": 599.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "ni",
+    "fr": 601.2,
+    "to": 603.6,
+    "key": false
+   },
+   {
+    "t": "design",
+    "fr": 603.6,
+    "to": 611.4,
+    "key": false
+   },
+   {
+    "t": "depan",
+    "fr": 611.4,
+    "to": 621.6,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Dekat",
+    "fr": 622.4,
+    "to": 627.8,
+    "key": false
+   },
+   {
+    "t": "dalam",
+    "fr": 627.8,
+    "to": 632.6,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "beg kuning",
+    "fr": 632.6,
+    "to": 642.2,
+    "key": true
+   },
+   {
+    "t": "tu",
+    "fr": 642.2,
+    "to": 645.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "banyak",
+    "fr": 645.2,
+    "to": 654.2,
+    "key": false
+   },
+   {
+    "t": "gila",
+    "fr": 654.2,
+    "to": 660.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "design",
+    "fr": 660.8,
+    "to": 668.6,
+    "key": false
+   },
+   {
+    "t": "yang",
+    "fr": 668.6,
+    "to": 672.2,
+    "key": false
+   },
+   {
+    "t": "cantik",
+    "fr": 672.2,
+    "to": 681.8,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "design",
+    "fr": 681.8,
+    "to": 687.8,
+    "key": false
+   },
+   {
+    "t": "yang",
+    "fr": 687.8,
+    "to": 693.2,
+    "key": false
+   },
+   {
+    "t": "lawa",
+    "fr": 693.2,
+    "to": 701.6,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Korang",
+    "fr": 701.6,
+    "to": 705.2,
+    "key": false
+   },
+   {
+    "t": "boleh",
+    "fr": 705.2,
+    "to": 709.4,
+    "key": false
+   },
+   {
+    "t": "pilih",
+    "fr": 709.4,
+    "to": 720.2,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Tak",
+    "fr": 720.2,
+    "to": 726.8,
+    "key": false
+   },
+   {
+    "t": "tahu",
+    "fr": 726.8,
+    "to": 734.0,
+    "key": false
+   },
+   {
+    "t": "saiz",
+    "fr": 734.0,
+    "to": 740.6,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "komen tinggi",
+    "fr": 740.6,
+    "to": 753.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "dengan",
+    "fr": 753.8,
+    "to": 759.2,
+    "key": false
+   },
+   {
+    "t": "berat",
+    "fr": 759.2,
+    "to": 767.6,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Jadi",
+    "fr": 769.0,
+    "to": 774.4,
+    "key": false
+   },
+   {
+    "t": "yang",
+    "fr": 773.8,
+    "to": 781.0,
+    "key": false
+   },
+   {
+    "t": "mana",
+    "fr": 781.0,
+    "to": 787.0,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "dah",
+    "fr": 787.0,
+    "to": 796.0,
+    "key": false
+   },
+   {
+    "t": "bosan",
+    "fr": 796.0,
+    "to": 799.6,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "pakai",
+    "fr": 799.6,
+    "to": 806.2,
+    "key": false
+   },
+   {
+    "t": "baju",
+    "fr": 806.2,
+    "to": 814.0,
+    "key": false
+   },
+   {
+    "t": "biasa",
+    "fr": 814.0,
+    "to": 822.4,
+    "key": false
+   },
+   {
+    "t": "tu",
+    "fr": 822.4,
+    "to": 827.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "aku",
+    "fr": 827.8,
+    "to": 833.2,
+    "key": false
+   },
+   {
+    "t": "recommend",
+    "fr": 833.2,
+    "to": 842.8,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Kau",
+    "fr": 842.8,
+    "to": 848.2,
+    "key": false
+   },
+   {
+    "t": "dapatkan",
+    "fr": 848.2,
+    "to": 859.0,
+    "key": false
+   },
+   {
+    "t": "sehelai",
+    "fr": 859.0,
+    "to": 869.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "memang",
+    "fr": 869.2,
+    "to": 879.4,
+    "key": false
+   },
+   {
+    "t": "puas",
+    "fr": 879.4,
+    "to": 886.0,
+    "key": true
+   },
+   {
+    "t": "hati",
+    "fr": 886.0,
+    "to": 893.8,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Berkenan?",
+    "fr": 895,
+    "to": 910.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "macam",
+    "fr": 910.2,
+    "to": 922.2,
+    "key": false
+   },
+   {
+    "t": "biasa",
+    "fr": 922.2,
+    "to": 930.0,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "cek",
+    "fr": 930.0,
+    "to": 937.2,
+    "key": false
+   },
+   {
+    "t": "beg kuning",
+    "fr": 937.2,
+    "to": 946.2,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "pilih",
+    "fr": 947.4,
+    "to": 955.8,
+    "key": true
+   }
+  ]
+ ]
+}

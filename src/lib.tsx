@@ -5,7 +5,9 @@ export type Word = {t: string; fr: number; to: number; key: boolean};
 export type EditData = {fps: number; total: number; segs: {src: number; from_: number; dur: number}[]; caps: Word[][]};
 /** [fail sfx, frame hentakan, saat puncak dalam fail, volume] */
 export type Sfx = [string, number, number, number];
-export type VideoDef = {id: string; edit: EditData; Beats: React.FC; sfx: Sfx[]; zoom?: number[]; musicVolume?: number};
+export type VideoDef = {id: string; edit: EditData; Beats: React.FC; sfx: Sfx[]; zoom?: number[]; musicVolume?: number; captions?: CaptionStyle};
+/** Gaya kapsyen pilihan; tanpa ini guna Archivo + kuning. */
+export type CaptionStyle = {word: (w: Word, said: boolean) => React.CSSProperties; gap?: number};
 
 /** Masa dalam footage asal (saat) -> frame dalam edit. Ralat jika saat itu telah dipotong. */
 export const timeline = (edit: EditData) => (src: number) => {
@@ -24,6 +26,12 @@ if (typeof document !== 'undefined') {
   const f = new FontFace('Archivo', `url(${staticFile('fonts/Archivo.ttf')})`, {weight: '100 900', stretch: '62% 125%'});
   f.load().then(() => { document.fonts.add(f); continueRender(h); });
 }
+/** Muat font tambahan dari public/fonts untuk satu video. */
+export const loadFont = (family: string, file: string) => {
+  if (typeof document === 'undefined') return;
+  const h = delayRender(family);
+  new FontFace(family, `url(${staticFile(`fonts/${file}`)})`).load().then((f) => { document.fonts.add(f); continueRender(h); });
+};
 export const font = (size: number, wdth = 100, wght = 800): React.CSSProperties => ({
   fontFamily: 'Archivo', fontSize: size, lineHeight: 1, fontWeight: wght, fontStretch: `${wdth}%`,
   fontVariationSettings: `"wdth" ${wdth}, "wght" ${wght}`, whiteSpace: 'nowrap',
