@@ -184,9 +184,14 @@ const Sesuai: React.FC = () => {
 
 /** 9. CTA: link, kemudian 4 atau 8. */
 const Link: React.FC = () => {
-  const f = useCurrentFrame(), a = T(29.5), hop = Math.abs(Math.sin((f - a) / 5)) * 16;
+  const f = useCurrentFrame(), a = T(29.5), b = T(29.84), q = usePop(b, 10, 210), hop = Math.abs(Math.sin((f - a) / 5)) * 16;
   return <Beat from={a} to={T(31.26)}>
-    <Slab at={a} x={70} y={1090} bg={N.gold} fg={N.deep} size={72} wdth={92}>LINK DALAM VIDEO</Slab>
+    <Slab at={a} x={70} y={1000} bg={N.cream} fg={N.night} size={50} wdth={95}>Link dalam</Slab>
+    <Slab at={b} x={70} y={1088} bg={N.gold} fg={N.deep} size={94} wdth={92}>BEG KUNING</Slab>
+    {f >= b && <svg width={200} height={219} viewBox="0 0 210 230" style={abs(716, 1010, {transform: `scale(${q}) rotate(${Math.sin((f - b) / 4) * 5}deg)`, transformOrigin: 'center bottom', filter: 'drop-shadow(0 12px 18px rgba(4,20,18,.45))'})}>
+      <path d="M68 84 V58 A37 37 0 0 1 142 58 V84" fill="none" stroke={N.deep} strokeWidth={13} strokeLinecap="round" />
+      <path d="M24 74 H186 L200 218 H10 Z" fill="#FFCB1F" stroke={N.deep} strokeWidth={9} strokeLinejoin="round" />
+      <path d="M68 122 A37 37 0 0 0 142 122" fill="none" stroke={N.deep} strokeWidth={11} strokeLinecap="round" /></svg>}
     <svg width={90} height={90} style={abs(80, 1216, {transform: `translateY(${hop - 8}px)`, opacity: ease(f, a + 4, a + 9), filter: 'drop-shadow(0 4px 8px rgba(0,0,0,.4))'})}><path d="M45 8V66M18 42L45 70L72 42" fill="none" stroke={N.gold} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" /></svg>
   </Beat>;
 };
@@ -216,7 +221,7 @@ const sfx: Sfx[] = [
   ['m3005', T(20.4), 0.03, 0.24], ['m1489', T(21.1), 0.71, 0.26], ['m2568', T(22.04), 0, 0.28], ['m1490', T(22.96), 0.71, 0.22],
   ['m1492', T(24.7), 1.08, 0.26], ['m562', T(24.76), 0.06, 0.34], ['m3109', T(24.9), 0.1, 0.24],
   ['m1490', T(27.52), 0.71, 0.2], ['m2568', T(28.8), 0, 0.32], ['m2568', T(29.03), 0, 0.32],
-  ['m2356', T(29.55), 0.05, 0.24],
+  ['m3005', T(29.52), 0.03, 0.24], ['m2356', T(29.86), 0.05, 0.24],
   ['m2358', T(31.36), 0.03, 0.28], ['m2358', T(32.06), 0.03, 0.3], ['m2903', T(32.64), 0.91, 0.28], ['m1993', T(32.75), 0.08, 0.22],
 ];
 

@@ -622,16 +622,10 @@
   ],
   [
    {
-    "t": "dalam video",
+    "t": "dalam beg kuning",
     "fr": 648.2,
-    "to": 657.8,
-    "key": false
-   },
-   {
-    "t": "ni",
-    "fr": 657.8,
     "to": 660.8,
-    "key": false
+    "key": true
    }
   ],
   [
