@@ -1,5 +1,5 @@
 import React from 'react';
-import {Freeze, OffthreadVideo, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {Freeze, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Beat, Sfx, Tee, VideoDef, abs, ease, loadFont, timeline, usePop} from '../../lib';
 import edit from './edit.json';
 
@@ -36,7 +36,7 @@ const Price: React.FC<{at: number; x: number; y: number; size: number}> = ({at, 
   if (useCurrentFrame() < at) return null;
   return <div style={abs(x, y, {...anton(size), background: K.pink, color: K.ink, padding: `0 ${size * 0.13}px`, boxShadow: sh, opacity: Math.min(1, p * 2), transformOrigin: 'left center', transform: `scale(${interpolate(p, [0, 1], [1.4, 1])}) rotate(${-3 * p}deg)`})}>RM45</div>;
 };
-const Note: React.FC<{at: number; y: number}> = ({at, y}) => <div style={abs(COL, y, {fontFamily: 'Archivo', fontWeight: 650, fontSize: 24, lineHeight: 1.2, whiteSpace: 'nowrap', background: K.ink, color: K.paper, padding: '8px 12px', opacity: ease(useCurrentFrame(), at, at + 8)})}>Ikut promosi semasa,<br />harga boleh berubah</div>;
+const Note: React.FC<{at: number; y: number; x?: number}> = ({at, y, x = COL}) => <div style={abs(x, y, {fontFamily: 'Archivo', fontWeight: 650, fontSize: 24, lineHeight: 1.2, whiteSpace: 'nowrap', background: K.ink, color: K.paper, padding: '8px 12px', opacity: ease(useCurrentFrame(), at, at + 8)})}>Masa promosi sahaja,<br />harga boleh berubah</div>;
 
 // Ruang kosong: lajur kiri kepala (x 74-330, y 250-720) dan jalur kain hitam antara leher dan print.
 const COL = 74;
@@ -51,6 +51,7 @@ const Hook: React.FC = () => {
     {tag(-9, COL, 'RM60', T(0.5), -3, drop)}{tag(b, 724, 'RM50', T(2.2), 3, drop + 3)}
     {f >= low && <div style={abs(COL + 6, 632, {...serif(74), ...out, opacity: ease(f, low, low + 8) * (1 - m), transform: `translateX(${(1 - ease(f, low, low + 8)) * -60}px)`})}>tak sampai pun</div>}
     <div style={{position: 'absolute', inset: 0, transform: `translateY(${-430 * m}px) scale(${1 - 0.22 * m})`, transformOrigin: `${COL}px 720px`}}><Price at={pr} x={COL + 6} y={722} size={150} /></div>
+    {f >= pr + 4 && f < mv && <Note at={pr + 4} x={472} y={790} />}
     {f >= mv + 6 && <><div style={abs(COL, 246, {...anton(36), color: K.ink, background: K.ice, padding: '0 12px', opacity: ease(f, mv + 6, mv + 12)})}>tak sampai</div><Note at={mv + 8} y={442} /></>}
   </Beat>;
 };
@@ -95,26 +96,26 @@ const Double: React.FC = () => {
   </Beat>;
 };
 
-/** 5. Beg kuning memuntahkan banyak design, kemudian satu dipilih. */
-const INKS: [string, string][] = [[K.ink, K.pink], [K.paper, K.ink], [K.ice, K.ink], [K.pink, K.paper], [K.grey, K.ice], [K.ink, K.ice]];
-const PRINTS = ['M70 76 L130 70 L122 96 L134 122 L110 108 L102 142 L92 110 L74 134 L80 100 Z', 'M100 70 L110 96 L136 98 L116 114 L124 140 L100 124 L76 140 L84 114 L64 98 L90 96 Z', 'M68 78 H132 V90 H68 Z M68 98 H132 V110 H68 Z M68 118 H110 V130 H68 Z', 'M100 134 C60 108 70 74 100 92 C130 74 140 108 100 134 Z', 'M72 72 L128 136 M128 72 L72 136', 'M100 72 a32 32 0 1 0 .1 0 M100 88 a16 16 0 1 0 .1 0'];
+/** 5. Beg kuning, kemudian cutaway skrin penuh rakaman pilihan design. */
 const Bag: React.FC<{w: number; style?: React.CSSProperties}> = ({w, style}) => <svg width={w} height={w * 1.1} viewBox="0 0 210 230" style={{filter: 'drop-shadow(0 14px 20px rgba(0,0,0,.45))', ...style}}>
   <path d="M68 84 V58 A37 37 0 0 1 142 58 V84" fill="none" stroke={K.ink} strokeWidth={13} strokeLinecap="round" /><path d="M24 74 H186 L200 218 H10 Z" fill={K.bag} stroke={K.ink} strokeWidth={9} strokeLinejoin="round" /><path d="M68 122 A37 37 0 0 0 142 122" fill="none" stroke={K.ink} strokeWidth={11} strokeLinecap="round" /></svg>;
-const SPOT: [number, number][] = [[COL, 262], [COL, 412], [796, 262], [796, 412], [796, 562]];
-const Rack: React.FC = () => {
-  const f = useCurrentFrame(), a = T(28.98), out = T(29.56), pick = T(31.5);
-  const p = usePop(a, 11, 210), s = usePop(pick, 10, 240);
-  return <Beat from={a} to={T(32.04)}>
-    {SPOT.map(([x, y], i) => {
-      const at = out + i * 5, k = ease(f, at, at + 9); if (f < at) return null;
-      const on = i === 1, left = i < 2, sel = on ? 1 + 0.16 * s : 1 - 0.08 * Math.min(1, s);
-      return <div key={i} style={abs(x, left ? 600 + (y - 600) * k : y, {width: 134, height: 138, transform: `translateX(${left ? 0 : (1 - k) * 180}px) rotate(${(1 - k) * -90 + (i % 2 ? 3 : -3)}deg) scale(${(0.3 + 0.7 * k) * sel})`, opacity: on ? 1 : 1 - 0.4 * Math.min(1, s), zIndex: on ? 3 : 1, filter: 'drop-shadow(0 8px 12px rgba(0,0,0,.45))'})}>
-        <Tee w={134} fill={INKS[i][0]} stroke={i === 0 ? K.paper : K.ink} sw={5} /><svg width={134} height={134} viewBox="0 0 200 200" style={{position: 'absolute', left: 0, top: 0}}><path d={PRINTS[i]} fill={i === 4 ? 'none' : INKS[i][1]} stroke={INKS[i][1]} strokeWidth={i === 4 ? 16 : 0} fillRule="evenodd" /></svg>
-        {on && f >= pick && <div style={{position: 'absolute', right: -8, top: -8, width: 52, height: 52, borderRadius: 26, background: K.pink, border: `4px solid ${K.ink}`, boxSizing: 'border-box', transform: `scale(${s})`}}><svg viewBox="0 0 52 52" width={44} height={44}><path d="M13 27 L23 37 L40 16" fill="none" stroke={K.ink} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /></svg></div>}
-      </div>;
-    })}
-    <Bag w={150} style={{position: 'absolute', left: COL, top: 568, transform: `scale(${p}) rotate(${f > out && f < out + 28 ? Math.sin(f * 1.3) * 5 : 0}deg)`, transformOrigin: 'center bottom', zIndex: 4}} />
-  </Beat>;
+const Pop: React.FC = () => {
+  const f = useCurrentFrame(), a = T(28.98), p = usePop(a, 11, 210);
+  return <Beat from={a} to={T(29.54) + 6}><Bag w={170} style={{position: 'absolute', left: COL, top: 545, transform: `scale(${p}) rotate(${Math.sin((f - a) * 0.9) * 4}deg)`, transformOrigin: 'center bottom'}} /></Beat>;
+};
+// designs.mp4: rakaman skrin 0.5-6.0s, crop=1206:1060:0:1256, setpts=PTS/2.15, fps=30, scale=1080:-2
+const Designs: React.FC = () => {
+  const f = useCurrentFrame(), a = T(29.54), b = T(32.04), d = f - a;
+  if (f < a - 5 || f >= b) return null;
+  const inn = ease(f, a - 5, a + 3), n = Math.round(interpolate(d, [4, 40], [1, 37], clamp));
+  return <div style={{position: 'absolute', inset: 0, background: K.ice, transform: `translateY(${(1 - inn) * 1920}px)`}}>
+    <div style={abs(COL + 6, 240, {display: 'flex', alignItems: 'center', gap: 26, color: K.ink})}>
+      <span style={{...anton(190), lineHeight: 1.1, fontVariantNumeric: 'tabular-nums', minWidth: 190}}>{n}</span>
+      <div><div style={anton(70)}>pilihan</div><div style={serif(66)}>design &amp; warna</div></div></div>
+    <Bag w={130} style={{position: 'absolute', left: 790, top: 275 - Math.abs(Math.sin(d / 5)) * 18}} />
+    <div style={abs(0, 590, {width: 1080, height: 949, overflow: 'hidden', boxShadow: sh})}>
+      <Sequence from={a - 5} layout="none"><OffthreadVideo muted src={staticFile(`media/${ID}/designs.mp4`)} style={{width: 1080}} /></Sequence></div>
+  </div>;
 };
 
 /** 6. Kotak komen sedang ditaip. */
@@ -158,7 +159,7 @@ const Cta: React.FC = () => {
 };
 
 const Flash: React.FC<{at: number}> = ({at}) => <div style={{position: 'absolute', inset: 0, background: '#fff', opacity: interpolate(useCurrentFrame() - at, [-1, 0, 6], [0, 0.45, 0], clamp)}} />;
-const Beats: React.FC = () => <><Hook /><Fabric /><Wash /><Double /><Rack /><Comment /><Swap /><Cta /><Flash at={T(18.44)} /></>;
+const Beats: React.FC = () => <><Hook /><Fabric /><Wash /><Double /><Pop /><Designs /><Comment /><Swap /><Cta /><Flash at={T(18.44)} /></>;
 
 const sfx: Sfx[] = [
   ['m2364', 2, 0.01, 0.26], ['m1490', T(0.58), 0.71, 0.3], ['m2364', T(1.7), 0.01, 0.28], ['m1490', T(2.28), 0.71, 0.3], ['m1489', T(2.72), 0.71, 0.3], ['m2903', T(5.0), 0.91, 0.36], ['m1489', T(5.7), 0.71, 0.2],
@@ -166,14 +167,14 @@ const sfx: Sfx[] = [
   ['m2350', T(13.1), 0.46, 0.18],
   ['m1492', T(14.1), 1.08, 0.2], ['m3005', T(16.2), 0.03, 0.28], ['m1489', T(16.8), 0.71, 0.32],
   ['m1430', T(18.44), 0.14, 0.36], ['m1490', T(20.0), 0.71, 0.28],
-  ['m2358', T(28.98), 0.03, 0.3], ...[0, 1, 2, 3, 4].map((i): Sfx => ['m3005', T(29.56) + i * 5 + 4, 0.03, 0.18]), ['m2568', T(31.52), 0, 0.36],
+  ['m2358', T(28.98), 0.03, 0.3], ['m1490', T(29.6), 0.71, 0.32], ...[0, 1, 2, 3, 4, 5].map((i): Sfx => ['m2568', T(29.7) + i * 6, 0, 0.16]), ['m2568', T(31.52), 0, 0.36],
   ['m2356', T(32.12), 0.05, 0.24], ['m1120', T(32.8), 0.1, 0.3], ['m1120', T(33.2), 0.1, 0.3],
   ['m1485', T(38.55), 0.14, 0.2], ['m1490', T(39.48), 0.71, 0.28], ['m2903', T(40.0), 0.91, 0.3],
   ['m1489', T(33.68), 0.71, 0.26], ['m1485', T(33.94), 0.14, 0.24], ['m2358', T(34.86), 0.03, 0.34], ['ding', T(35.45), 0.15, 0.22],
 ];
 
 /** Kapsyen duduk di kain kosong antara leher dan print; null bila grafik sudah menyebut ayat yang sama. */
-const BANDS: [number, number | null][] = [[0, null], [T(2.84), 750], [T(3.94), null], [T(5.68), 665], [T(7.78), 690], [T(9.97), 800], [T(12.48), 690], [T(14.0), 440], [T(15.96), 730], [T(18.05), 712], [T(19.92), null], [T(20.38), 712], [T(21.44), 790], [T(28.78), 765], [T(32.04), null], [T(37.9), 665], [T(33.7) - 3, 775]];
+const BANDS: [number, number | null][] = [[0, null], [T(2.84), 750], [T(3.94), null], [T(5.68), 665], [T(7.78), 690], [T(9.97), 800], [T(12.48), 690], [T(14.0), 440], [T(15.96), 730], [T(18.05), 712], [T(19.92), null], [T(20.38), 712], [T(21.44), 790], [T(28.78), 765], [T(29.54), 462], [T(32.04), null], [T(37.9), 665], [T(33.7) - 3, 775]];
 const capTop = (f: number) => BANDS.filter(([a]) => f >= a - 2).pop()![1];
 
 export const video: VideoDef = {
