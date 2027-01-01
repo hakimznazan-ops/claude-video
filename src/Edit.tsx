@@ -6,8 +6,9 @@ import {C, EditData, SAFE, VideoDef, ease, font} from './lib';
 const ZOOM = [1, 1.06];
 const Clip: React.FC<{v: VideoDef; i: number; dur: number; fg?: boolean}> = ({v, i, dur, fg}) => {
   const f = useCurrentFrame(), s = v.edit.segs[i];
-  const z = (v.zoom?.[i] ?? ZOOM[i % 2]) + interpolate(f, [0, dur], [0, 0.025]);
-  return <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 0%'}}>
+  const z = (v.zoom?.[i] ?? ZOOM[i % 2]) + interpolate(f, [0, dur], [0, 0.025]) + (v.punch?.(f + s.from_) ?? 0);
+  const extra = (fg ? v.fgFilter : v.bgFilter)?.(f + s.from_);
+  return <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 0%', filter: extra || undefined}}>
     <OffthreadVideo muted transparent={fg} src={staticFile(`media/${v.id}/${fg ? 'fg.webm' : 'talk.mp4'}`)} trimBefore={Math.round(s.src * v.edit.fps)} style={{width: '100%', height: '100%', filter: 'contrast(1.04) saturate(1.08)'}} />
   </AbsoluteFill>;
 };

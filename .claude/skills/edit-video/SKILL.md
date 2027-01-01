@@ -26,6 +26,8 @@ description: Edit video talking-head jadi TikTok/Reels dengan Remotion dalam rep
 ## Peraturan reka bentuk
 - Grafik y 760 hingga 1290, x 70 hingga 930. Kapsyen tetap di y 1330.
 - Grafik mesti menerangkan apa yang disebut (contoh: huruf MAMPAT terhimpit), bukan hiasan. Biar kosong bila produk sedang ditunjuk.
+- Gambar rujukan: kad border putih di tengah dalam frame yang sama, bawah dagu, footage terus jalan (bukan cutaway penuh).
+- VideoDef ada `punch` (zoom ikut kata), `bgFilter` dan `fgFilter` (latar malap, garisan keliling badan) bila guna matte.
 - Kad perlu sekurang-kurangnya ~0.8s di skrin. Teks atas baju cerah perlu latar.
 - Guna warna `C`, font Archivo dan komponen dalam `src/lib.tsx`.
 - Harga atau promosi: tambah nota "Ikut promosi semasa, harga boleh berubah".

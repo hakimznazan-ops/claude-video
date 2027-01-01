@@ -7,7 +7,8 @@ export type EditData = {fps: number; total: number; segs: {src: number; from_: n
 export type Sfx = [string, number, number, number];
 export type VideoDef = {id: string; edit: EditData; Beats: React.FC; sfx: Sfx[]; zoom?: number[]; musicVolume?: number;
   /** Grafik di belakang orang; perlu fg.webm dari scripts/matte.py */ Behind?: React.FC;
-  /** Ganti kapsyen lalai */ Captions?: React.FC};
+  /** Ganti kapsyen lalai */ Captions?: React.FC;
+  /** Ikut frame edit: zoom tambahan, filter latar (perlu Behind), filter orang (perlu Behind) */ punch?: (f: number) => number; bgFilter?: (f: number) => string; fgFilter?: (f: number) => string};
 
 /** Masa dalam footage asal (saat) -> frame dalam edit. Ralat jika saat itu telah dipotong. */
 export const timeline = (edit: EditData) => (src: number) => {
