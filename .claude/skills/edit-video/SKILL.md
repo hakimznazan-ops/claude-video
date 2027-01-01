@@ -30,8 +30,10 @@ description: Edit video talking-head jadi TikTok/Reels dengan Remotion dalam rep
 - Guna warna `C`, font Archivo dan komponen dalam `src/lib.tsx`.
 - Harga atau promosi: tambah nota "Ikut promosi semasa, harga boleh berubah".
 
+- Ruang kosong sempit atau produk tak boleh terlindung: `scripts/matte.py <slug>` (~2 minit), kemudian letak grafik dalam `Behind` pada VideoDef; orang sentiasa di depan grafik. Contoh: `src/videos/baju-melayu/`.
+
 ## Bunyi
 - Suara -15 LUFS, muzik -20 LUFS x 0.2 (~19 dB bawah suara). SFX 0.16 hingga 0.4.
 - Lajur ketiga `sfx` ialah saat puncak dalam fail; hentakan jatuh tepat pada frame:
-  m2903 impact .91 | m1490 whoosh pantas .71 | m1489 whoosh lembut .71 | m1492 whoosh sinematik 1.08 | m1485 hentakan .14 | m2358, m3005 pop .03 | m2356 notifikasi .05 | m2364 pop keras .01 | m2568 klik 0 | m1120 tick .1 | m2585 suis 0 | m1430 shutter .14 | m2350 sparkle .46 | ding .15
+  m2903 impact .91 | m1490 whoosh pantas .71 | m1489 whoosh lembut .71 | m1492 whoosh sinematik 1.08 | m1485 hentakan .14 | m2358, m3005 pop .03 | m2356 notifikasi .05 | m2364 pop keras .01 | m2568 klik 0 | m1120 tick .1 | m2585 suis 0 | m1430 shutter .14 | m2350 sparkle .46 | ding .15 | m2378 gunting .25 | m1311 percikan air .41 | m1317 buih .12 | m1063 jam berdetik .1 | m1993 syiling .34 | zip .26 (`scripts/zip-sfx.py`)
 - Muzik lain: tukar `music` dalam plan.json (id dari mixkit.co). Mixkit percuma, bukan library berbayar; beritahu user kalau ditanya.

@@ -1,0 +1,12 @@
+{
+ "segs": [[0.86, 8.67], [8.93, 12.58], [12.87, 13.98], [15.27, 23.62], [23.9, 28.13], [28.44, 31.4], [35.2, 36.27]],
+ "replace_words": [
+  {"range": [13.95, 16.1], "words": [["Nak", 15.28, 15.42], ["ambil", 15.42, 15.7], ["wuduk", 15.7, 16.16]]},
+  {"range": [34.8, 36], "words": [["Check out", 35.22, 35.5], ["laju-laju", 35.5, 35.88]]}
+ ],
+ "retime": {"0.66": [0.88, 1.14], "27.92": [27.92, 28.1], "28.62": [28.46, 28.92]},
+ "fix": {"2.36": "sedondon", "5.18": "ni", "9.96": "Cutting", "19.58": "elok", "24.0": "memangnya", "25.66": "lebih-lebih", "25.9": "", "29.06": "dekat", "29.16": "bawah", "30.68": "baru", "30.82": ""},
+ "key": ["sedondon", "mahal", "kinza", "warna", "budak", "tua", "fit", "zip", "wuduk", "elok", "kemas", "handsome", "ootd", "budget", "sekali", "link", "last", "minute", "check out", "laju-laju"],
+ "music": 839,
+ "phrases": ["Anak ramai", "Lepas tu nak cari", "sedondon", "Takut harga mahal", "baju raya", "dekat luar sana", "Yang ni daripada Kinza,", "ada banyak warna", "Saiz pun ada", "daripada budak", "sampai orang tua", "Cutting jenis fit,", "dekat pinggang", "pun ada zip", "Dekat lengan", "pun ada zip", "Nak ambil wuduk", "waktu solat raya", "pun tak ada masalah", "Pakai dengan samping", "yang elok kemas", "macam ni", "Memang auto handsome", "waktu pagi raya", "nak OOTD", "Jadi,", "yang memangnya", "nak cut budget,", "tak nak budget", "lebih-lebih", "untuk baju raya", "setahun sekali pakai", "aku letak link", "dekat bawah ni", "tak payah tunggu", "sampai last minute", "baru nak beli", "Check out laju-laju"]
+}

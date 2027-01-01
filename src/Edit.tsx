@@ -4,11 +4,11 @@ import {C, EditData, SAFE, VideoDef, ease, font} from './lib';
 
 // Punch-in selang-seli supaya jump cut nampak sengaja. Paksi di atas supaya muka tak terpotong.
 const ZOOM = [1, 1.06];
-const Clip: React.FC<{v: VideoDef; i: number; dur: number}> = ({v, i, dur}) => {
+const Clip: React.FC<{v: VideoDef; i: number; dur: number; fg?: boolean}> = ({v, i, dur, fg}) => {
   const f = useCurrentFrame(), s = v.edit.segs[i];
   const z = (v.zoom?.[i] ?? ZOOM[i % 2]) + interpolate(f, [0, dur], [0, 0.025]);
   return <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 0%'}}>
-    <OffthreadVideo muted src={staticFile(`media/${v.id}/talk.mp4`)} trimBefore={Math.round(s.src * v.edit.fps)} style={{width: '100%', height: '100%', filter: 'contrast(1.04) saturate(1.08)'}} />
+    <OffthreadVideo muted transparent={fg} src={staticFile(`media/${v.id}/${fg ? 'fg.webm' : 'talk.mp4'}`)} trimBefore={Math.round(s.src * v.edit.fps)} style={{width: '100%', height: '100%', filter: 'contrast(1.04) saturate(1.08)'}} />
   </AbsoluteFill>;
 };
 
@@ -31,8 +31,9 @@ export const Edit: React.FC<{v: VideoDef; guides?: boolean}> = ({v, guides}) => 
   const mv = v.musicVolume ?? 0.2;
   return <AbsoluteFill style={{background: '#000'}}>
   {v.edit.segs.map((s, i) => <Sequence key={i} from={s.from_} durationInFrames={s.dur} premountFor={15}><Clip v={v} i={i} dur={s.dur} /></Sequence>)}
+  {v.Behind && <><v.Behind />{v.edit.segs.map((s, i) => <Sequence key={i} from={s.from_} durationInFrames={s.dur} premountFor={15}><Clip fg v={v} i={i} dur={s.dur} /></Sequence>)}</>}
   <AbsoluteFill style={{background: 'linear-gradient(to bottom, transparent 55%, rgba(30,8,16,.38) 80%)'}} />
-  <v.Beats /><Captions edit={v.edit} />
+  <v.Beats />{v.Captions ? <v.Captions /> : <Captions edit={v.edit} />}
   <Audio src={staticFile(`media/${v.id}/voice.wav`)} />
   <Audio src={staticFile(`media/${v.id}/music.wav`)} volume={(f) => interpolate(f, [0, 10, v.edit.total - 14, v.edit.total], [0.6 * mv, mv, mv, 0], {extrapolateRight: 'clamp'})} />
   {v.sfx.map(([n, hit, peak, vol], i) => {

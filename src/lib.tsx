@@ -5,7 +5,9 @@ export type Word = {t: string; fr: number; to: number; key: boolean};
 export type EditData = {fps: number; total: number; segs: {src: number; from_: number; dur: number}[]; caps: Word[][]};
 /** [fail sfx, frame hentakan, saat puncak dalam fail, volume] */
 export type Sfx = [string, number, number, number];
-export type VideoDef = {id: string; edit: EditData; Beats: React.FC; sfx: Sfx[]; zoom?: number[]; musicVolume?: number};
+export type VideoDef = {id: string; edit: EditData; Beats: React.FC; sfx: Sfx[]; zoom?: number[]; musicVolume?: number;
+  /** Grafik di belakang orang; perlu fg.webm dari scripts/matte.py */ Behind?: React.FC;
+  /** Ganti kapsyen lalai */ Captions?: React.FC};
 
 /** Masa dalam footage asal (saat) -> frame dalam edit. Ralat jika saat itu telah dipotong. */
 export const timeline = (edit: EditData) => (src: number) => {
@@ -22,7 +24,8 @@ export const SAFE = {left: 70, right: 150, top: 250, bottom: 480};
 if (typeof document !== 'undefined') {
   const h = delayRender('font');
   const f = new FontFace('Archivo', `url(${staticFile('fonts/Archivo.ttf')})`, {weight: '100 900', stretch: '62% 125%'});
-  f.load().then(() => { document.fonts.add(f); continueRender(h); });
+  const m = new FontFace('Montserrat', `url(${staticFile('fonts/Montserrat.woff2')})`, {weight: '100 900'});
+  Promise.all([f.load(), m.load()]).then(() => { document.fonts.add(f); document.fonts.add(m); continueRender(h); });
 }
 export const font = (size: number, wdth = 100, wght = 800): React.CSSProperties => ({
   fontFamily: 'Archivo', fontSize: size, lineHeight: 1, fontWeight: wght, fontStretch: `${wdth}%`,
