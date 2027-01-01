@@ -6,8 +6,9 @@ export type EditData = {fps: number; total: number; segs: {src: number; from_: n
 /** [fail sfx, frame hentakan, saat puncak dalam fail, volume] */
 export type Sfx = [string, number, number, number];
 /** Visual bebas dari suara: frame edit [from, to), mula pada saat footage `src`. `flip` betulkan shot kamera depan yang terbalik. */
-export type Shot = {from: number; to: number; src: number; rate?: number; flip?: boolean; zoom?: number; push?: number; ox?: number; oy?: number; punch?: boolean};
-export type VideoDef = {shots?: Shot[]; id: string; edit: EditData; Beats: React.FC; sfx: Sfx[]; zoom?: number[]; musicVolume?: number};
+export type Shot = {from: number; to: number; src: number; rate?: number; flip?: boolean; zoom?: number; push?: number; ox?: number; oy?: number; punch?: boolean; /** Turunkan gambar (px); ruang atas diisi cermin latar. */ down?: number};
+/** capY: kedudukan atas kapsyen pada frame itu supaya tak menutup produk; null = tiada kapsyen. */
+export type VideoDef = {shots?: Shot[]; capY?: (f: number) => number | null; capSize?: number; id: string; edit: EditData; Beats: React.FC; sfx: Sfx[]; zoom?: number[]; musicVolume?: number};
 
 /** Masa dalam footage asal (saat) -> frame dalam edit. Ralat jika saat itu telah dipotong. */
 export const timeline = (edit: EditData) => (src: number) => {

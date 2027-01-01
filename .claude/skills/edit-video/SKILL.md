@@ -24,13 +24,14 @@ description: Edit video talking-head jadi TikTok/Reels dengan Remotion dalam rep
 9. Commit kod sahaja dan push.
 
 ## Peraturan reka bentuk
-- Grafik y 760 hingga 1290, x 70 hingga 930. Kapsyen tetap di y 1330.
+- Perkataan dan grafik tak boleh menutup muka ATAU produk (user pernah tegur). Render `stills.mjs --bare` dulu, cari ruang kosong setiap shot, kemudian tetapkan `capY` dan posisi grafik. Kekalkan dalam x 70-930, y 250-1440. Close-up yang penuh satu skrin: kapsyen kecil di bawah sahaja, tiada grafik.
+- Jangan ulang kapsyen sebagai grafik besar. Grafik kecil dan sedikit.
 - Grafik mesti menerangkan apa yang disebut (contoh: huruf MAMPAT terhimpit), bukan hiasan. Biar kosong bila produk sedang ditunjuk.
 - Kad perlu sekurang-kurangnya ~0.8s di skrin. Teks atas baju cerah perlu latar.
 - Guna warna `C`, font Archivo dan komponen dalam `src/lib.tsx`.
 - Harga atau promosi: tambah nota "Ikut promosi semasa, harga boleh berubah".
 
-- Video recycle: `shots` dalam VideoDef lepaskan visual dari suara (flip, rate, zoom, b-roll). Cari teks lama yang terbakar dalam footage, elak masanya atau tutup dengan kad yang penuh dari frame pertama. Contoh: `src/videos/sling-bag-cordura/`.
+- Video recycle: `shots` dalam VideoDef lepaskan visual dari suara (flip, rate, zoom, b-roll). Cari teks lama yang terbakar dalam footage, elak masanya atau padam dengan inpaint (`clean.py` dalam folder video). Contoh: `src/videos/sling-bag-cordura/`.
 
 ## Bunyi
 - Suara -15 LUFS, muzik -20 LUFS x 0.2 (~19 dB bawah suara). SFX 0.16 hingga 0.4.
