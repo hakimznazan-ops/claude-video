@@ -1,0 +1,1373 @@
+{
+ "fps": 30,
+ "total": 1785,
+ "segs": [
+  {
+   "src": 10.733333333333333,
+   "from_": 0,
+   "dur": 53
+  },
+  {
+   "src": 14.833333333333334,
+   "from_": 53,
+   "dur": 82
+  },
+  {
+   "src": 18.566666666666666,
+   "from_": 135,
+   "dur": 56
+  },
+  {
+   "src": 1.2666666666666666,
+   "from_": 191,
+   "dur": 131
+  },
+  {
+   "src": 8.633333333333333,
+   "from_": 322,
+   "dur": 58
+  },
+  {
+   "src": 26.8,
+   "from_": 380,
+   "dur": 119
+  },
+  {
+   "src": 31.066666666666666,
+   "from_": 499,
+   "dur": 15
+  },
+  {
+   "src": 31.633333333333333,
+   "from_": 514,
+   "dur": 51
+  },
+  {
+   "src": 35.833333333333336,
+   "from_": 565,
+   "dur": 49
+  },
+  {
+   "src": 37.733333333333334,
+   "from_": 614,
+   "dur": 29
+  },
+  {
+   "src": 39.8,
+   "from_": 643,
+   "dur": 88
+  },
+  {
+   "src": 43.1,
+   "from_": 731,
+   "dur": 31
+  },
+  {
+   "src": 47.5,
+   "from_": 762,
+   "dur": 184
+  },
+  {
+   "src": 53.93333333333333,
+   "from_": 946,
+   "dur": 58
+  },
+  {
+   "src": 56.06666666666667,
+   "from_": 1004,
+   "dur": 62
+  },
+  {
+   "src": 58.13333333333333,
+   "from_": 1066,
+   "dur": 74
+  },
+  {
+   "src": 60.6,
+   "from_": 1140,
+   "dur": 85
+  },
+  {
+   "src": 68.46666666666667,
+   "from_": 1225,
+   "dur": 153
+  },
+  {
+   "src": 74.0,
+   "from_": 1378,
+   "dur": 163
+  },
+  {
+   "src": 83.26666666666667,
+   "from_": 1541,
+   "dur": 53
+  },
+  {
+   "src": 85.03333333333333,
+   "from_": 1594,
+   "dur": 191
+  }
+ ],
+ "caps": [
+  [
+   {
+    "t": "Bila",
+    "fr": 1.4,
+    "to": 8.0,
+    "key": false
+   },
+   {
+    "t": "mana",
+    "fr": 8.0,
+    "to": 12.2,
+    "key": false
+   },
+   {
+    "t": "kita",
+    "fr": 12.2,
+    "to": 20.0,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "susah",
+    "fr": 20.0,
+    "to": 29.0,
+    "key": false
+   },
+   {
+    "t": "nak",
+    "fr": 29.0,
+    "to": 32.6,
+    "key": false
+   },
+   {
+    "t": "tidur",
+    "fr": 32.6,
+    "to": 39.8,
+    "key": true
+   },
+   {
+    "t": "malam,",
+    "fr": 39.8,
+    "to": 53,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "kadang-kadang",
+    "fr": 53.8,
+    "to": 65.2,
+    "key": false
+   },
+   {
+    "t": "tu",
+    "fr": 65.2,
+    "to": 70.0,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "bukan",
+    "fr": 70.0,
+    "to": 76.6,
+    "key": false
+   },
+   {
+    "t": "badan",
+    "fr": 76.6,
+    "to": 88.0,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "tak",
+    "fr": 88.0,
+    "to": 92.2,
+    "key": false
+   },
+   {
+    "t": "boleh",
+    "fr": 92.2,
+    "to": 95.2,
+    "key": false
+   },
+   {
+    "t": "nak",
+    "fr": 95.2,
+    "to": 97.6,
+    "key": false
+   },
+   {
+    "t": "rehat",
+    "fr": 97.6,
+    "to": 107.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "tapi",
+    "fr": 107.2,
+    "to": 116.2,
+    "key": false
+   },
+   {
+    "t": "otak",
+    "fr": 116.2,
+    "to": 127.0,
+    "key": true
+   },
+   {
+    "t": "kita",
+    "fr": 127.0,
+    "to": 134.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "Yang",
+    "fr": 136.0,
+    "to": 139.6,
+    "key": false
+   },
+   {
+    "t": "itu",
+    "fr": 139.6,
+    "to": 149.2,
+    "key": false
+   },
+   {
+    "t": "yang",
+    "fr": 149.2,
+    "to": 152.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "menyebabkan",
+    "fr": 152.8,
+    "to": 163.6,
+    "key": false
+   },
+   {
+    "t": "kita",
+    "fr": 163.6,
+    "to": 169.6,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "susah",
+    "fr": 169.6,
+    "to": 178.0,
+    "key": false
+   },
+   {
+    "t": "nak",
+    "fr": 178.0,
+    "to": 181.0,
+    "key": false
+   },
+   {
+    "t": "lena,",
+    "fr": 181.0,
+    "to": 191,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Kenapa",
+    "fr": 191,
+    "to": 201.0,
+    "key": false
+   },
+   {
+    "t": "Magnesium",
+    "fr": 201.0,
+    "to": 214.2,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "penting",
+    "fr": 214.2,
+    "to": 229.8,
+    "key": false
+   },
+   {
+    "t": "dalam",
+    "fr": 229.8,
+    "to": 238.2,
+    "key": false
+   },
+   {
+    "t": "badan",
+    "fr": 238.2,
+    "to": 247.8,
+    "key": false
+   },
+   {
+    "t": "kita",
+    "fr": 247.8,
+    "to": 256.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "sebab",
+    "fr": 256.8,
+    "to": 267.0,
+    "key": false
+   },
+   {
+    "t": "dia",
+    "fr": 267.0,
+    "to": 271.2,
+    "key": false
+   },
+   {
+    "t": "adalah",
+    "fr": 271.2,
+    "to": 276.0,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "salah",
+    "fr": 276.0,
+    "to": 280.8,
+    "key": false
+   },
+   {
+    "t": "satu",
+    "fr": 280.8,
+    "to": 288.6,
+    "key": false
+   },
+   {
+    "t": "mineral",
+    "fr": 288.6,
+    "to": 298.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "yang",
+    "fr": 298.2,
+    "to": 304.2,
+    "key": false
+   },
+   {
+    "t": "memang",
+    "fr": 304.2,
+    "to": 307.8,
+    "key": false
+   },
+   {
+    "t": "penting,",
+    "fr": 307.8,
+    "to": 322,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "Salah",
+    "fr": 322.8,
+    "to": 328.2,
+    "key": false
+   },
+   {
+    "t": "satu",
+    "fr": 328.2,
+    "to": 334.2,
+    "key": false
+   },
+   {
+    "t": "dia",
+    "fr": 334.2,
+    "to": 339.0,
+    "key": false
+   },
+   {
+    "t": "bantu",
+    "fr": 339.0,
+    "to": 352.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "untuk",
+    "fr": 352.2,
+    "to": 357.6,
+    "key": false
+   },
+   {
+    "t": "kawal",
+    "fr": 357.6,
+    "to": 366.6,
+    "key": false
+   },
+   {
+    "t": "kortisol",
+    "fr": 366.6,
+    "to": 378.0,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Magnesium",
+    "fr": 380.6,
+    "to": 392.0,
+    "key": true
+   },
+   {
+    "t": "Bisglycinate",
+    "fr": 392.0,
+    "to": 414.8,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "ni",
+    "fr": 414.8,
+    "to": 418.4,
+    "key": false
+   },
+   {
+    "t": "dia",
+    "fr": 418.4,
+    "to": 423.2,
+    "key": false
+   },
+   {
+    "t": "bagus",
+    "fr": 423.2,
+    "to": 432.8,
+    "key": false
+   },
+   {
+    "t": "untuk",
+    "fr": 432.8,
+    "to": 441.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "muscle",
+    "fr": 441.2,
+    "to": 455.6,
+    "key": false
+   },
+   {
+    "t": "relaxant",
+    "fr": 455.6,
+    "to": 471.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "yang mana",
+    "fr": 471.2,
+    "to": 482.0,
+    "key": false
+   },
+   {
+    "t": "dia",
+    "fr": 482.0,
+    "to": 486.8,
+    "key": false
+   },
+   {
+    "t": "selalu",
+    "fr": 486.8,
+    "to": 498.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "kejang",
+    "fr": 499.4,
+    "to": 506.0,
+    "key": true
+   },
+   {
+    "t": "otot",
+    "fr": 506.0,
+    "to": 513.2,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Mana-mana",
+    "fr": 515.4,
+    "to": 530.4,
+    "key": false
+   },
+   {
+    "t": "ada",
+    "fr": 530.4,
+    "to": 537.0,
+    "key": false
+   },
+   {
+    "t": "masalah",
+    "fr": 537.0,
+    "to": 547.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "migraine",
+    "fr": 547.8,
+    "to": 564.6,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "yang",
+    "fr": 565,
+    "to": 572.4,
+    "key": false
+   },
+   {
+    "t": "ada",
+    "fr": 572.4,
+    "to": 579.0,
+    "key": false
+   },
+   {
+    "t": "masalah",
+    "fr": 579.0,
+    "to": 586.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "tension",
+    "fr": 586.2,
+    "to": 595.2,
+    "key": false
+   },
+   {
+    "t": "headache",
+    "fr": 595.2,
+    "to": 612.0,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "boleh",
+    "fr": 614.8,
+    "to": 620.8,
+    "key": false
+   },
+   {
+    "t": "amalkan",
+    "fr": 620.8,
+    "to": 636.4,
+    "key": false
+   },
+   {
+    "t": "juga",
+    "fr": 636.4,
+    "to": 643,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "untuk",
+    "fr": 643,
+    "to": 655.0,
+    "key": false
+   },
+   {
+    "t": "korang",
+    "fr": 655.0,
+    "to": 664.0,
+    "key": false
+   },
+   {
+    "t": "yang",
+    "fr": 664.0,
+    "to": 667.0,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "mana-mana",
+    "fr": 667.0,
+    "to": 674.8,
+    "key": false
+   },
+   {
+    "t": "selalu",
+    "fr": 674.8,
+    "to": 685.0,
+    "key": false
+   },
+   {
+    "t": "je",
+    "fr": 685.0,
+    "to": 690.4,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "period",
+    "fr": 690.4,
+    "to": 698.8,
+    "key": true
+   },
+   {
+    "t": "cramp",
+    "fr": 698.8,
+    "to": 710.2,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "untuk",
+    "fr": 710.2,
+    "to": 715.6,
+    "key": false
+   },
+   {
+    "t": "perempuan",
+    "fr": 715.6,
+    "to": 730.0,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "pun",
+    "fr": 731.6,
+    "to": 734.6,
+    "key": false
+   },
+   {
+    "t": "boleh",
+    "fr": 734.6,
+    "to": 742.4,
+    "key": false
+   },
+   {
+    "t": "juga",
+    "fr": 742.4,
+    "to": 748.4,
+    "key": false
+   },
+   {
+    "t": "amalkan",
+    "fr": 748.4,
+    "to": 762,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "yang",
+    "fr": 762,
+    "to": 771.6,
+    "key": false
+   },
+   {
+    "t": "ini",
+    "fr": 771.6,
+    "to": 778.2,
+    "key": false
+   },
+   {
+    "t": "dia",
+    "fr": 778.2,
+    "to": 783.0,
+    "key": false
+   },
+   {
+    "t": "bantu",
+    "fr": 783.0,
+    "to": 796.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "untuk",
+    "fr": 796.8,
+    "to": 806.4,
+    "key": false
+   },
+   {
+    "t": "korang",
+    "fr": 806.4,
+    "to": 817.2,
+    "key": false
+   },
+   {
+    "t": "bagi",
+    "fr": 817.2,
+    "to": 829.8,
+    "key": false
+   },
+   {
+    "t": "lena",
+    "fr": 829.8,
+    "to": 840.0,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "dia",
+    "fr": 840.0,
+    "to": 846.6,
+    "key": false
+   },
+   {
+    "t": "bantu",
+    "fr": 846.6,
+    "to": 854.4,
+    "key": false
+   },
+   {
+    "t": "bagi",
+    "fr": 854.4,
+    "to": 862.8,
+    "key": false
+   },
+   {
+    "t": "relax",
+    "fr": 862.8,
+    "to": 874.2,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "korang",
+    "fr": 874.2,
+    "to": 882.0,
+    "key": false
+   },
+   {
+    "t": "punya",
+    "fr": 882.0,
+    "to": 885.6,
+    "key": false
+   },
+   {
+    "t": "otak",
+    "fr": 885.6,
+    "to": 896.4,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "tak",
+    "fr": 896.4,
+    "to": 903.6,
+    "key": false
+   },
+   {
+    "t": "nak",
+    "fr": 903.6,
+    "to": 909.6,
+    "key": false
+   },
+   {
+    "t": "bekerja",
+    "fr": 909.6,
+    "to": 922.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "lebih",
+    "fr": 922.2,
+    "to": 930.6,
+    "key": false
+   },
+   {
+    "t": "masa",
+    "fr": 930.6,
+    "to": 942.0,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "jadi",
+    "fr": 946.2,
+    "to": 952.8,
+    "key": false
+   },
+   {
+    "t": "korang",
+    "fr": 952.8,
+    "to": 960.0,
+    "key": false
+   },
+   {
+    "t": "dapat",
+    "fr": 960.0,
+    "to": 966.0,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "tidur",
+    "fr": 966.0,
+    "to": 977.4,
+    "key": true
+   },
+   {
+    "t": "yang",
+    "fr": 977.4,
+    "to": 983.4,
+    "key": false
+   },
+   {
+    "t": "berkualiti",
+    "fr": 983.4,
+    "to": 1000.2,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Dapat",
+    "fr": 1004,
+    "to": 1011.6,
+    "key": false
+   },
+   {
+    "t": "tidur",
+    "fr": 1011.6,
+    "to": 1023.0,
+    "key": true
+   },
+   {
+    "t": "yang",
+    "fr": 1023.0,
+    "to": 1027.8,
+    "key": false
+   },
+   {
+    "t": "cukup",
+    "fr": 1027.8,
+    "to": 1038.6,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "6",
+    "fr": 1038.6,
+    "to": 1047.0,
+    "key": true
+   },
+   {
+    "t": "hingga",
+    "fr": 1047.0,
+    "to": 1052.4,
+    "key": false
+   },
+   {
+    "t": "8",
+    "fr": 1052.4,
+    "to": 1057.8,
+    "key": true
+   },
+   {
+    "t": "jam",
+    "fr": 1057.8,
+    "to": 1066,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Dalam",
+    "fr": 1066.2,
+    "to": 1078.2,
+    "key": false
+   },
+   {
+    "t": "ni",
+    "fr": 1078.2,
+    "to": 1080.6,
+    "key": false
+   },
+   {
+    "t": "ada",
+    "fr": 1080.6,
+    "to": 1086.6,
+    "key": false
+   },
+   {
+    "t": "B6",
+    "fr": 1086.6,
+    "to": 1098.0,
+    "key": true
+   },
+   {
+    "t": "juga",
+    "fr": 1098.0,
+    "to": 1102.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "untuk",
+    "fr": 1102.8,
+    "to": 1116.0,
+    "key": false
+   },
+   {
+    "t": "kawal",
+    "fr": 1116.0,
+    "to": 1128.0,
+    "key": false
+   },
+   {
+    "t": "emosi",
+    "fr": 1128.0,
+    "to": 1140,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Untuk",
+    "fr": 1140,
+    "to": 1158.0,
+    "key": false
+   },
+   {
+    "t": "tambah",
+    "fr": 1158.0,
+    "to": 1170.0,
+    "key": false
+   },
+   {
+    "t": "dengan",
+    "fr": 1170.0,
+    "to": 1174.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "support",
+    "fr": 1174.8,
+    "to": 1189.2,
+    "key": false
+   },
+   {
+    "t": "energy",
+    "fr": 1189.2,
+    "to": 1201.8,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "production",
+    "fr": 1201.8,
+    "to": 1213.8,
+    "key": false
+   },
+   {
+    "t": "korang",
+    "fr": 1213.8,
+    "to": 1224.6,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "Yang",
+    "fr": 1226.0,
+    "to": 1231.4,
+    "key": false
+   },
+   {
+    "t": "ni",
+    "fr": 1231.4,
+    "to": 1238.6,
+    "key": false
+   },
+   {
+    "t": "amalkan",
+    "fr": 1238.6,
+    "to": 1254.2,
+    "key": false
+   },
+   {
+    "t": "1",
+    "fr": 1254.2,
+    "to": 1263.8,
+    "key": true
+   },
+   {
+    "t": "biji",
+    "fr": 1263.8,
+    "to": 1274.0,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "sebelum",
+    "fr": 1274.0,
+    "to": 1289.0,
+    "key": false
+   },
+   {
+    "t": "korang",
+    "fr": 1289.0,
+    "to": 1293.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "tidur",
+    "fr": 1293.8,
+    "to": 1300.4,
+    "key": true
+   },
+   {
+    "t": "malam",
+    "fr": 1300.4,
+    "to": 1308.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "30 minit",
+    "fr": 1308.2,
+    "to": 1320.2,
+    "key": false
+   },
+   {
+    "t": "ataupun",
+    "fr": 1320.2,
+    "to": 1338.2,
+    "key": false
+   },
+   {
+    "t": "1",
+    "fr": 1338.2,
+    "to": 1345.4,
+    "key": true
+   },
+   {
+    "t": "jam",
+    "fr": 1345.4,
+    "to": 1352.0,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "sebelum",
+    "fr": 1352.0,
+    "to": 1362.8,
+    "key": false
+   },
+   {
+    "t": "korang",
+    "fr": 1362.8,
+    "to": 1368.8,
+    "key": false
+   },
+   {
+    "t": "tidur",
+    "fr": 1368.8,
+    "to": 1377.8,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Ini",
+    "fr": 1378.6,
+    "to": 1387.0,
+    "key": false
+   },
+   {
+    "t": "NHF",
+    "fr": 1387.0,
+    "to": 1402.6,
+    "key": false
+   },
+   {
+    "t": "ada",
+    "fr": 1402.6,
+    "to": 1415.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "kelulusan",
+    "fr": 1415.2,
+    "to": 1431.4,
+    "key": false
+   },
+   {
+    "t": "halal",
+    "fr": 1431.4,
+    "to": 1443.4,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "ada",
+    "fr": 1443.4,
+    "to": 1453.0,
+    "key": false
+   },
+   {
+    "t": "cert JAKIM",
+    "fr": 1453.0,
+    "to": 1474.6,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "dan",
+    "fr": 1474.6,
+    "to": 1480.0,
+    "key": false
+   },
+   {
+    "t": "juga",
+    "fr": 1481.2,
+    "to": 1483.0,
+    "key": false
+   },
+   {
+    "t": "ada",
+    "fr": 1485.4,
+    "to": 1501.0,
+    "key": false
+   },
+   {
+    "t": "KKM",
+    "fr": 1501.0,
+    "to": 1524.4,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "yang",
+    "fr": 1524.4,
+    "to": 1530.4,
+    "key": false
+   },
+   {
+    "t": "sah",
+    "fr": 1530.4,
+    "to": 1540.0,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "Untuk",
+    "fr": 1541.4,
+    "to": 1548.0,
+    "key": false
+   },
+   {
+    "t": "sebotol",
+    "fr": 1548.0,
+    "to": 1561.8,
+    "key": false
+   },
+   {
+    "t": "dia",
+    "fr": 1561.8,
+    "to": 1566.6,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "boleh",
+    "fr": 1566.6,
+    "to": 1572.0,
+    "key": false
+   },
+   {
+    "t": "tahan",
+    "fr": 1572.0,
+    "to": 1581.0,
+    "key": false
+   },
+   {
+    "t": "2",
+    "fr": 1581.0,
+    "to": 1587.6,
+    "key": true
+   },
+   {
+    "t": "bulan",
+    "fr": 1587.6,
+    "to": 1594,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Mana-mana",
+    "fr": 1594.8,
+    "to": 1618.8,
+    "key": false
+   },
+   {
+    "t": "ada",
+    "fr": 1618.8,
+    "to": 1631.4,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "masalah-masalah",
+    "fr": 1631.4,
+    "to": 1654.8,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "simptom",
+    "fr": 1654.8,
+    "to": 1669.8,
+    "key": false
+   },
+   {
+    "t": "kekurangan",
+    "fr": 1669.8,
+    "to": 1683.0,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "magnesium",
+    "fr": 1683.0,
+    "to": 1693.2,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Jangan",
+    "fr": 1693.2,
+    "to": 1705.2,
+    "key": false
+   },
+   {
+    "t": "tunggu",
+    "fr": 1705.2,
+    "to": 1714.2,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "sampai",
+    "fr": 1714.2,
+    "to": 1721.4,
+    "key": false
+   },
+   {
+    "t": "terlambat",
+    "fr": 1721.4,
+    "to": 1737.0,
+    "key": true
+   }
+  ],
+  [
+   {
+    "t": "Korang",
+    "fr": 1737.0,
+    "to": 1745.4,
+    "key": false
+   },
+   {
+    "t": "dah",
+    "fr": 1745.4,
+    "to": 1748.4,
+    "key": false
+   },
+   {
+    "t": "boleh",
+    "fr": 1748.4,
+    "to": 1754.4,
+    "key": false
+   }
+  ],
+  [
+   {
+    "t": "amalkan",
+    "fr": 1754.4,
+    "to": 1767.6,
+    "key": false
+   },
+   {
+    "t": "dari",
+    "fr": 1767.6,
+    "to": 1773.0,
+    "key": false
+   },
+   {
+    "t": "sekarang",
+    "fr": 1773.0,
+    "to": 1782.0,
+    "key": true
+   }
+  ]
+ ]
+}

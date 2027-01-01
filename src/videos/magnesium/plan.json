@@ -1,0 +1,498 @@
+{
+ "segs": [
+  [
+   10.72,
+   12.5
+  ],
+  [
+   14.84,
+   17.56
+  ],
+  [
+   18.58,
+   20.45
+  ],
+  [
+   1.28,
+   5.66
+  ],
+  [
+   8.62,
+   10.56
+  ],
+  [
+   26.81,
+   30.78
+  ],
+  [
+   31.06,
+   31.56
+  ],
+  [
+   31.64,
+   33.34
+  ],
+  [
+   35.82,
+   37.46
+  ],
+  [
+   37.74,
+   38.7
+  ],
+  [
+   39.8,
+   42.74
+  ],
+  [
+   43.1,
+   44.14
+  ],
+  [
+   47.5,
+   53.64
+  ],
+  [
+   53.92,
+   55.84
+  ],
+  [
+   56.08,
+   58.14
+  ],
+  [
+   58.14,
+   60.6
+  ],
+  [
+   60.6,
+   63.42
+  ],
+  [
+   68.48,
+   73.58
+  ],
+  [
+   74.0,
+   79.42
+  ],
+  [
+   83.26,
+   85.04
+  ],
+  [
+   85.04,
+   91.4
+  ]
+ ],
+ "replace_words": [
+  {
+   "range": [
+    14.0,
+    17.6
+   ],
+   "words": [
+    [
+     "kadang-kadang",
+     14.86,
+     15.24
+    ],
+    [
+     "tu",
+     15.24,
+     15.4
+    ],
+    [
+     "bukan",
+     15.4,
+     15.62
+    ],
+    [
+     "badan",
+     15.62,
+     16.0
+    ],
+    [
+     "tak",
+     16.0,
+     16.14
+    ],
+    [
+     "boleh",
+     16.14,
+     16.24
+    ],
+    [
+     "nak",
+     16.24,
+     16.32
+    ],
+    [
+     "rehat",
+     16.32,
+     16.64
+    ],
+    [
+     "tapi",
+     16.64,
+     16.94
+    ],
+    [
+     "otak",
+     16.94,
+     17.3
+    ],
+    [
+     "kita",
+     17.3,
+     17.54
+    ]
+   ]
+  },
+  {
+   "range": [
+    26.6,
+    31.6
+   ],
+   "words": [
+    [
+     "Magnesium",
+     26.82,
+     27.2
+    ],
+    [
+     "Bisglycinate",
+     27.2,
+     27.96
+    ],
+    [
+     "ni",
+     27.96,
+     28.08
+    ],
+    [
+     "dia",
+     28.08,
+     28.24
+    ],
+    [
+     "bagus",
+     28.24,
+     28.56
+    ],
+    [
+     "untuk",
+     28.56,
+     28.84
+    ],
+    [
+     "muscle",
+     28.84,
+     29.32
+    ],
+    [
+     "relaxant",
+     29.32,
+     29.84
+    ],
+    [
+     "yang mana",
+     29.84,
+     30.2
+    ],
+    [
+     "dia",
+     30.2,
+     30.36
+    ],
+    [
+     "selalu",
+     30.36,
+     30.74
+    ],
+    [
+     "kejang",
+     31.08,
+     31.3
+    ],
+    [
+     "otot",
+     31.3,
+     31.54
+    ]
+   ]
+  },
+  {
+   "range": [
+    31.6,
+    33.4
+   ],
+   "words": [
+    [
+     "Mana-mana",
+     31.68,
+     32.18
+    ],
+    [
+     "ada",
+     32.18,
+     32.4
+    ],
+    [
+     "masalah",
+     32.4,
+     32.76
+    ],
+    [
+     "migraine",
+     32.76,
+     33.32
+    ]
+   ]
+  },
+  {
+   "range": [
+    40.49,
+    41.5
+   ],
+   "words": [
+    [
+     "yang",
+     40.5,
+     40.6
+    ],
+    [
+     "mana-mana",
+     40.6,
+     40.86
+    ],
+    [
+     "selalu",
+     40.86,
+     41.2
+    ],
+    [
+     "je",
+     41.2,
+     41.38
+    ],
+    [
+     "period",
+     41.38,
+     41.66
+    ]
+   ]
+  },
+  {
+   "range": [
+    58.81,
+    59.19
+   ],
+   "words": [
+    [
+     "B6",
+     58.82,
+     59.2
+    ]
+   ]
+  },
+  {
+   "range": [
+    76.17,
+    77.5
+   ],
+   "words": [
+    [
+     "ada",
+     76.18,
+     76.5
+    ],
+    [
+     "cert JAKIM",
+     76.5,
+     77.22
+    ],
+    [
+     "dan",
+     77.22,
+     77.4
+    ],
+    [
+     "juga",
+     77.44,
+     77.5
+    ]
+   ]
+  },
+  {
+   "range": [
+    85.0,
+    88.3
+   ],
+   "words": [
+    [
+     "Mana-mana",
+     85.06,
+     85.86
+    ],
+    [
+     "ada",
+     85.86,
+     86.28
+    ],
+    [
+     "masalah-masalah",
+     86.28,
+     87.06
+    ],
+    [
+     "simptom",
+     87.06,
+     87.56
+    ],
+    [
+     "kekurangan",
+     87.56,
+     88.0
+    ],
+    [
+     "magnesium",
+     88.0,
+     88.34
+    ]
+   ]
+  }
+ ],
+ "fix": {
+  "10.12": "kortisol",
+  "36.84": "headache",
+  "71.24": "30 minit"
+ },
+ "retime": {
+  "42.7": [
+   43.12,
+   43.22
+  ],
+  "74.18": [
+   74.3,
+   74.82
+  ],
+  "37.4": [
+   37.76,
+   37.96
+  ],
+  "53.5": [
+   53.94,
+   54.16
+  ],
+  "73.56": [
+   74.02,
+   74.3
+  ],
+  "82.8": [
+   83.28,
+   83.5
+  ]
+ },
+ "key": [
+  "tidur",
+  "otak",
+  "magnesium",
+  "kortisol",
+  "kejang",
+  "otot",
+  "migraine",
+  "headache",
+  "period",
+  "cramp",
+  "lena",
+  "relax",
+  "berkualiti",
+  "b6",
+  "emosi",
+  "energy",
+  "halal",
+  "jakim",
+  "cert jakim",
+  "kkm",
+  "sekarang",
+  "terlambat",
+  "6",
+  "8",
+  "jam",
+  "2",
+  "bulan",
+  "1",
+  "biji",
+  "bisglycinate"
+ ],
+ "music": 1190,
+ "phrases": [
+  "Bila mana kita",
+  "susah nak tidur malam,",
+  "kadang-kadang tu",
+  "bukan badan",
+  "tak boleh nak rehat",
+  "tapi otak kita",
+  "Yang itu yang",
+  "menyebabkan kita",
+  "susah nak lena,",
+  "Kenapa Magnesium",
+  "penting dalam badan kita",
+  "sebab dia adalah",
+  "salah satu mineral",
+  "yang memang penting,",
+  "Salah satu dia bantu",
+  "untuk kawal kortisol",
+  "Magnesium Bisglycinate",
+  "ni dia bagus untuk",
+  "muscle relaxant",
+  "yang mana dia selalu",
+  "kejang otot",
+  "Mana-mana ada masalah",
+  "migraine",
+  "yang ada masalah",
+  "tension headache",
+  "boleh amalkan juga",
+  "untuk korang yang",
+  "mana-mana selalu je",
+  "period cramp",
+  "untuk perempuan",
+  "pun boleh juga amalkan",
+  "yang ini dia bantu",
+  "untuk korang bagi lena",
+  "dia bantu bagi relax",
+  "korang punya otak",
+  "tak nak bekerja",
+  "lebih masa",
+  "jadi korang dapat",
+  "tidur yang berkualiti",
+  "Dapat tidur yang cukup",
+  "6 hingga 8 jam",
+  "Dalam ni ada B6 juga",
+  "untuk kawal emosi",
+  "Untuk tambah dengan",
+  "support energy",
+  "production korang",
+  "Yang ni amalkan 1 biji",
+  "sebelum korang",
+  "tidur malam",
+  "30 minit ataupun 1 jam",
+  "sebelum korang tidur",
+  "Ini NHF ada",
+  "kelulusan halal",
+  "ada cert JAKIM",
+  "dan juga ada KKM",
+  "yang sah",
+  "Untuk sebotol dia",
+  "boleh tahan 2 bulan",
+  "Mana-mana ada",
+  "masalah-masalah",
+  "simptom kekurangan",
+  "magnesium",
+  "Jangan tunggu",
+  "sampai terlambat",
+  "Korang dah boleh",
+  "amalkan dari sekarang"
+ ]
+}

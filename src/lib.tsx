@@ -5,7 +5,9 @@ export type Word = {t: string; fr: number; to: number; key: boolean};
 export type EditData = {fps: number; total: number; segs: {src: number; from_: number; dur: number}[]; caps: Word[][]};
 /** [fail sfx, frame hentakan, saat puncak dalam fail, volume] */
 export type Sfx = [string, number, number, number];
-export type VideoDef = {id: string; edit: EditData; Beats: React.FC; sfx: Sfx[]; zoom?: number[]; musicVolume?: number};
+export type VideoDef = {id: string; edit: EditData; Beats: React.FC; sfx: Sfx[]; zoom?: number[]; musicVolume?: number;
+  /** Balikkan footage kamera depan supaya label boleh dibaca. */ mirror?: boolean;
+  caption?: {size?: number; color?: string}};
 
 /** Masa dalam footage asal (saat) -> frame dalam edit. Ralat jika saat itu telah dipotong. */
 export const timeline = (edit: EditData) => (src: number) => {
