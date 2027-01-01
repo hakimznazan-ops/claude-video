@@ -7,7 +7,9 @@ export type EditData = {fps: number; total: number; segs: {src: number; from_: n
 export type Sfx = [string, number, number, number];
 export type VideoDef = {id: string; edit: EditData; Beats: React.FC; sfx: Sfx[]; zoom?: number[]; musicVolume?: number;
   /** Pilihan: susun atur footage sendiri (ganti klip penuh skrin), dan warna kapsyen. */
-  Clip?: React.FC<{i: number; dur: number}>; theme?: {ink: string; key: string; shade: string}};
+  Clip?: React.FC<{i: number; dur: number}>; theme?: {ink: string; key: string; shade: string};
+  /** Pilihan: letak kapsyen di ruang kosong ikut frame mula frasa. null = tempat biasa (y 1330, tengah). */
+  capPos?: (fr: number) => {left: number; top: number; size: number; stack?: boolean} | null};
 
 /** Masa dalam footage asal (saat) -> frame dalam edit. Ralat jika saat itu telah dipotong. */
 export const timeline = (edit: EditData) => (src: number) => {

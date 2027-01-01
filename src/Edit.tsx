@@ -12,17 +12,18 @@ const Clip: React.FC<{v: VideoDef; i: number; dur: number}> = ({v, i, dur}) => {
   </AbsoluteFill>;
 };
 
-const Captions: React.FC<{edit: EditData; ink: string; hi: string}> = ({edit, ink, hi}) => {
+const Captions: React.FC<{edit: EditData; ink: string; hi: string; pos?: VideoDef['capPos']}> = ({edit, ink, hi, pos}) => {
   const f = useCurrentFrame();
   const i = edit.caps.findIndex((c, k) => f >= Math.floor(c[0].fr) && f < Math.floor(edit.caps[k + 1]?.[0].fr ?? edit.total));
   if (i < 0) return null;
   const c = edit.caps[i], a = Math.floor(c[0].fr);
   if (f > c[c.length - 1].to + 14) return null;
-  const k = ease(f, a, a + 5);
-  return <div style={{position: 'absolute', left: SAFE.left, right: SAFE.right, top: 1330, height: 100, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 18, transform: `translateY(${(1 - k) * 18}px) scale(${0.94 + 0.06 * k})`}}>
+  const k = ease(f, a, a + 5), at = pos?.(c[0].fr) ?? null, size = at?.size ?? 70;
+  const box: React.CSSProperties = at ? {left: at.left, top: at.top, flexDirection: at.stack ? 'column' : 'row', alignItems: at.stack ? 'flex-start' : 'center'} : {left: SAFE.left, right: SAFE.right, top: 1330, height: 100, justifyContent: 'center', alignItems: 'center'};
+  return <div style={{position: 'absolute', display: 'flex', gap: size * 0.257, ...box, transform: `translateY(${(1 - k) * 18}px) scale(${0.94 + 0.06 * k})`}}>
     {c.map((w, n) => {
       const said = f >= Math.floor(w.fr);
-      return <span key={n} style={{...font(70, 92, 850), color: w.key && said ? hi : '#fff', opacity: said ? 1 : 0.55, WebkitTextStroke: `12px ${ink}`, paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,.45)'}}>{w.t}</span>;
+      return <span key={n} style={{...font(size, 92, 850), color: w.key && said ? hi : '#fff', opacity: said ? 1 : 0.55, WebkitTextStroke: `${Math.round(size * 0.171)}px ${ink}`, paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,.45)'}}>{w.t}</span>;
     })}
   </div>;
 };
@@ -32,7 +33,7 @@ export const Edit: React.FC<{v: VideoDef; guides?: boolean}> = ({v, guides}) => 
   return <AbsoluteFill style={{background: '#000'}}>
   {v.edit.segs.map((s, i) => <Sequence key={i} from={s.from_} durationInFrames={s.dur} premountFor={15}>{v.Clip ? <v.Clip i={i} dur={s.dur} /> : <Clip v={v} i={i} dur={s.dur} />}</Sequence>)}
   <AbsoluteFill style={{background: `linear-gradient(to bottom, transparent 55%, ${t.shade} 80%)`}} />
-  <v.Beats /><Captions edit={v.edit} ink={t.ink} hi={t.key} />
+  <v.Beats /><Captions edit={v.edit} ink={t.ink} hi={t.key} pos={v.capPos} />
   <Audio src={staticFile(`media/${v.id}/voice.wav`)} />
   <Audio src={staticFile(`media/${v.id}/music.wav`)} volume={(f) => interpolate(f, [0, 10, v.edit.total - 14, v.edit.total], [0.6 * mv, mv, mv, 0], {extrapolateRight: 'clamp'})} />
   {v.sfx.map(([n, hit, peak, vol], i) => {

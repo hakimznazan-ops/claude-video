@@ -20,18 +20,23 @@ const Bg: React.FC = () => {
   </AbsoluteFill>;
 };
 
-// Footage asal dirakam mirror: diflip supaya label boleh dibaca.
-// Kotak produk memenuhi separuh bawah frame, jadi footage dikecilkan dalam kad dan grafik duduk di luar kad.
-// null = penuh skrin (kotak dipegang tinggi, bahagian bawah kosong). Nombor = tinggi kad.
-const CARD: (number | null)[] = [1172, 1172, 1290, 1290, 1172, 1172, 1172, 1172, 1290, 1172, null, null];
+// Footage asal dirakam mirror: diflip supaya label boleh dibaca. Sentiasa penuh skrin.
 const Clip: React.FC<{i: number; dur: number}> = ({i, dur}) => {
-  const f = useCurrentFrame(), h = CARD[i], k = h === null ? 1 : 0.76;
-  const z = k * interpolate(f, [0, dur], [1, 1.025]);
-  const vid = <OffthreadVideo muted src={staticFile('media/belloss-fiber/talk.mp4')} trimBefore={Math.round(edit.segs[i].src * edit.fps)}
-    style={{position: 'absolute', left: h === null ? 0 : -130, top: 0, width: 1080, height: 1920, transform: `scale(${z}) scaleX(-1)`, transformOrigin: '50% 0%', filter: 'contrast(1.05) saturate(1.08)'}} />;
-  if (h === null) return <AbsoluteFill>{vid}<AbsoluteFill style={{background: "linear-gradient(to bottom, transparent 52%, rgba(10,35,16,.4) 78%)"}} /></AbsoluteFill>;
-  return <AbsoluteFill><Bg /><div style={{position: 'absolute', left: 90, top: 30, width: 820, height: h - 30, borderRadius: 48, overflow: 'hidden', boxShadow: '0 20px 50px rgba(18,56,28,.35)'}}>{vid}</div></AbsoluteFill>;
+  const f = useCurrentFrame();
+  return <AbsoluteFill>
+    <OffthreadVideo muted src={staticFile('media/belloss-fiber/talk.mp4')} trimBefore={Math.round(edit.segs[i].src * edit.fps)}
+      style={{width: '100%', height: '100%', transform: `scale(${interpolate(f, [0, dur], [1, 1.02])}) scaleX(-1)`, transformOrigin: '50% 0%', filter: 'contrast(1.05) saturate(1.08)'}} />
+    <AbsoluteFill style={{background: 'linear-gradient(to bottom, transparent 58%, rgba(10,35,16,.38) 82%)'}} /></AbsoluteFill>;
 };
+
+// Ruang kosong bila kotak dipegang rendah: dinding kiri kepala (x 70-285, y 250-620) untuk grafik,
+// jalur antara dagu dan label (y 655) untuk kapsyen.
+const LANE: [number, number][] = [[14.26, 17.5], [18.0, 18.8], [6.82, 8.05], [8.4, 9.98], [12.34, 13.8], [18.88, 19.86], [22.43, 22.9], [23.0, 25.1]];
+const inside = (fr: number, a: number, b: number) => fr >= T(a + 0.03) - 2 && fr < T(b);
+const capPos: VideoDef['capPos'] = (fr) =>
+  inside(fr, 15.2, 16.0) ? {left: 70, top: 598, size: 62} // kotak diangkat sekejap
+  : inside(fr, 2.74, 4.2) ? {left: 690, top: 880, size: 76, stack: true}
+  : LANE.some(([a, b]) => inside(fr, a, b)) ? {left: 70, top: 652, size: 62} : null;
 
 /** Babak penuh skrin: menggantikan footage, bukan menindih label. */
 const Scene: React.FC<{from: number; to: number; children: React.ReactNode}> = ({from, to, children}) => {
@@ -44,22 +49,26 @@ const Title: React.FC<{at: number; y: number; size: number; color?: string; wdth
   return <div style={mid(y, {...font(size, wdth, 900), color, opacity: Math.min(1, p * 1.5), transform: `translateY(${(1 - p) * 50}px)`})}>{children}</div>;
 };
 
-/** 1. Hook: perut memulas. */
+/** 1. Hook: usus tersumbat, di dinding kosong sebelah kepala. */
 const Hook: React.FC = () => {
-  const f = useCurrentFrame(), b = T(16.2), sad = f >= b;
-  const w = Math.sin(f / 1.6) * (sad ? 5 : 2), p = usePop(-6), q = usePop(b, 9, 240);
+  const f = useCurrentFrame(), b = T(16.2), sad = f >= b, q = usePop(b, 9, 240), p = usePop(-6);
+  const push = Math.max(0, Math.sin(f / 3.2)) * 7, w = sad ? Math.sin(f / 1.6) * 4 : 0;
+  const pill = (t: string, size: number, bg: string, k: number) => <div style={{...font(size, 72, 900), width: 212, boxSizing: 'border-box', textAlign: 'center', background: bg, color: '#fff', padding: '9px 0 5px', borderRadius: 12, boxShadow: shadow, transform: `scale(${k})`}}>{t}</div>;
   return <Beat from={0} to={END(17.6)}>
-    <div style={mid(1188, {gap: 22})}>
-      <svg width={124} height={124} viewBox="0 0 120 120" style={{transform: `rotate(${w}deg) scale(${1 + (sad ? 0.1 * q : 0)})`}}>
-        <circle cx={60} cy={60} r={56} fill={sad ? G.red : G.pink} />
-        <path d="M30 42 H84 Q96 42 96 54 Q96 66 84 66 H38 Q26 66 26 78 Q26 90 38 90 H88" fill="none" stroke="#fff" strokeWidth={12} strokeLinecap="round" strokeDasharray="30 9" strokeDashoffset={-f * (sad ? 0.4 : 1.4)} /></svg>
-      <div style={{...font(100, 100, 900), background: G.ink, color: '#fff', padding: '14px 28px 8px', borderRadius: 20, boxShadow: shadow, transform: `scale(${0.85 + 0.15 * p + (sad ? 0.05 * Math.sin(Math.min(1, q) * Math.PI) : 0)})`}}>SEMBELIT?</div>
+    <div style={abs(70, 258, {width: 212, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8})}>
+      <svg width={206} height={206} viewBox="0 0 200 200" style={{transform: `rotate(${w}deg) scale(${p * (1 + (sad ? 0.06 * Math.sin(Math.min(1, q) * Math.PI) : 0))})`, filter: 'drop-shadow(0 10px 18px rgba(18,56,28,.3))'}}>
+        <circle cx={100} cy={100} r={95} fill="#fff" stroke={sad ? G.red : G.ink} strokeWidth={8} />
+        <path d="M52 62 H132 Q152 62 152 82 Q152 102 132 102 H70 Q50 102 50 121 Q50 140 70 140 H148" fill="none" stroke={G.ink} strokeWidth={34} strokeLinecap="round" />
+        <path d="M52 62 H132 Q152 62 152 82 Q152 102 132 102 H70 Q50 102 50 121 Q50 140 70 140 H148" fill="none" stroke="#F59BB0" strokeWidth={24} strokeLinecap="round" />
+        {[0, 1, 2].map((i) => <circle key={i} cx={62 + i * 24 + push} cy={62} r={9} fill="#8A5A2B" />)}
+        <g transform={`translate(${118 + push * 0.4} 140) scale(${1 + push * 0.02})`}><circle r={19} fill={G.red} stroke="#fff" strokeWidth={4} /><path d="M-8 -8 L8 8 M8 -8 L-8 8" stroke="#fff" strokeWidth={6} strokeLinecap="round" /></g></svg>
+      {pill('SUSAH NAK', 38, G.ink, p)}{pill('MEMBUANG', 39, G.red, usePop(T(14.58)))}
     </div></Beat>;
 };
 
 /** 2. Raya: baju dah siap, perut belum. */
 const Raya: React.FC = () => {
-  const f = useCurrentFrame(), a = T(4.34), r = T(5.38), s = usePop(a), m = usePop(T(4.98));
+  const f = useCurrentFrame(), a = T(4.24), r = T(5.38), s = usePop(a), m = usePop(T(4.98));
   const sw = Math.sin((f - a) / 9) * 5;
   const ketupat = (x: number, d: number) => { const k = ease(f, r + d, r + d + 12); return <svg key={x} width={190} height={420} viewBox="0 0 190 420" style={abs(x, 180 - (1 - k) * 560, {transform: `rotate(${Math.sin((f + d * 5) / 10) * 6}deg)`, transformOrigin: '50% 0%'})}>
     <path d="M95 0 V190" stroke={G.green} strokeWidth={5} />
@@ -95,26 +104,25 @@ const Isi: React.FC = () => {
   </Scene>;
 };
 
-/** 4. Meter kenyang. */
+/** 4. Meter kenyang, menegak di dinding kosong. */
 const Meter: React.FC = () => {
-  const f = useCurrentFrame(), a = T(12.5), b = T(12.95), e = T(13.7), p = usePop(a);
-  const k = ease(f, b, e);
-  return <Beat from={a} to={END(13.84)}><div style={mid(1194, {transform: `scale(${p})`})}>
-    <div style={{width: 800, height: 112, borderRadius: 56, background: '#fff', border: `7px solid ${G.ink}`, boxSizing: 'border-box', overflow: 'hidden', position: 'relative', boxShadow: shadow}}>
-      <div style={{position: 'absolute', inset: 0, width: `${12 + 88 * k}%`, background: `linear-gradient(90deg, ${G.lime}, ${G.green})`}} />
-      <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 36px 0', ...font(56, 95, 900), color: G.ink}}><span>KENYANG</span><span style={{color: k > 0.8 ? '#fff' : G.ink}}>LEBIH LAMA</span></div>
-    </div></div></Beat>;
+  const f = useCurrentFrame(), a = T(12.45), b = T(12.95), e = T(13.55), p = usePop(a), k = ease(f, b, e);
+  return <Beat from={a} to={END(13.84)}>
+    <div style={abs(80, 262, {width: 134, height: 360, borderRadius: 67, background: '#fff', border: `7px solid ${G.ink}`, boxSizing: 'border-box', overflow: 'hidden', boxShadow: shadow, transform: `scale(${p})`, transformOrigin: '50% 100%'})}>
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: `${10 + 90 * k}%`, background: `linear-gradient(0deg, ${G.green}, ${G.lime})`}} />
+      <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><span style={{...font(58, 90, 900), color: G.ink, transform: 'rotate(-90deg)'}}>KENYANG</span></div>
+    </div></Beat>;
 };
 
 /** 5. Tak pahit -> rasa epal -> 9 buah & sayur. */
 const Pahit: React.FC = () => {
   const f = useCurrentFrame(), a = T(19.16), x = ease(f, T(19.45), T(19.45) + 6), p = usePop(a);
-  return <Beat from={a} to={T(19.98)}><div style={mid(1190, {transform: `scale(${p})`})}>
-    <div style={{...font(104, 105, 900), position: 'relative', background: '#fff', color: G.ink, padding: '14px 34px 8px', borderRadius: 20, boxShadow: shadow}}>PAHIT
-      <div style={{position: 'absolute', left: 14, top: 56, height: 15, width: `calc(${x * 100}% - 28px)`, background: G.red, borderRadius: 8, transform: 'rotate(-5deg)'}} /></div></div></Beat>;
+  return <Beat from={a} to={T(19.9)}>
+    <div style={abs(70, 400, {...font(70, 82, 900), background: '#fff', color: G.ink, padding: '16px 16px 10px', borderRadius: 16, boxShadow: shadow, transform: `scale(${p}) rotate(-4deg)`})}>PAHIT
+      <div style={{position: 'absolute', left: 8, top: 42, height: 12, width: `calc(${x * 100}% - 16px)`, background: G.red, borderRadius: 8, transform: 'rotate(-6deg)'}} /></div></Beat>;
 };
 const Epal: React.FC = () => {
-  const f = useCurrentFrame(), a = T(19.98), b = T(21.2), p = usePop(a, 13, 170), e = usePop(a + 5, 10, 200), q = usePop(b, 13, 190);
+  const f = useCurrentFrame(), a = T(19.9), b = T(21.2), p = usePop(a, 13, 170), e = usePop(a + 5, 10, 200), q = usePop(b, 13, 190);
   const n = Math.round(ease(f, b + 2, b + 20, 1, 9));
   return <>
     <Scene from={a} to={b}>
@@ -166,7 +174,11 @@ const Kotak: React.FC = () => {
   const f = useCurrentFrame(), d = T(27.95), a = T(29.7), b = T(31.95), c = T(33.74), p = usePop(a), q = usePop(b);
   const pill: React.CSSProperties = {display: 'flex', alignItems: 'center', gap: 22, background: 'rgba(255,255,255,.96)', borderRadius: 30, padding: '8px 30px', height: 128, boxSizing: 'border-box', boxShadow: shadow, color: G.ink};
   return <>
-    <Beat from={d} to={T(29.2)}><div style={mid(1222, {transform: `scale(${Math.min(1.04, usePop(d))})`})}><span style={{...font(68, 95, 900), background: G.green, color: '#fff', padding: '11px 18px 7px', borderRadius: 14, boxShadow: shadow}}>1 SACHET SEHARI</span></div></Beat>
+    <Scene from={d} to={T(28.61)}>
+      <Title at={d - 3} y={380} size={120} color={G.ink}>1 SACHET</Title><Title at={d - 1} y={505} size={120}>SEHARI</Title>
+      <div style={mid(760, {gap: 14})}>{['I', 'S', 'R', 'K', 'J', 'S', 'A'].map((h, i) => <div key={i} style={{width: 108, height: 190, borderRadius: 22, background: '#fff', border: `5px solid ${G.green}`, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, boxShadow: shadow}}>
+        <span style={{...font(52, 95, 900), color: G.ink}}>{h}</span><svg width={60} height={60} viewBox="0 0 60 60" style={{transform: `scale(${ease(f, d + 1 + i * 2, d + 5 + i * 2)})`}}><circle cx={30} cy={30} r={29} fill={G.green} /><path d="M16 31 L26 41 L45 20" fill="none" stroke="#fff" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" /></svg></div>)}</div>
+    </Scene>
     <Beat from={a} to={b}><div style={mid(1190, {transform: `scale(${p})`})}><div style={pill}><Mini at={a} /><span style={font(54, 92, 900)}>= BEBERAPA HARI</span></div></div></Beat>
     <Beat from={b} to={T(34.5)}><div style={mid(1190, {transform: `scale(${q})`})}><div style={pill}>
       {f < c ? <><span style={font(62, 95, 900)}>1 BULAN</span><div style={{display: 'grid', gridTemplateColumns: 'repeat(10, 30px)', gap: 7}}>{Array.from({length: 30}, (_, i) => <div key={i} style={{width: 30, height: 26, borderRadius: 6, background: i < ease(f, b, c - 12, 0, 30) ? G.green : '#D5E6C4'}} />)}</div></>
@@ -192,15 +204,15 @@ const Beats: React.FC = () => <><Hook /><Raya /><Isi /><Meter /><Pahit /><Epal /
 
 const sfx: Sfx[] = [
   ['m2903', 3, 0.91, 0.3], ['m2364', T(16.2), 0.01, 0.3], ['m2350', T(18.12), 0.46, 0.22],
-  ['m1490', T(4.34), 0.71, 0.3], ['m2358', T(4.98), 0.03, 0.26], ['m1489', T(5.4), 0.71, 0.26],
+  ['m1490', T(4.24), 0.71, 0.3], ['m2358', T(4.98), 0.03, 0.26], ['m1489', T(5.4), 0.71, 0.26],
   ['m3005', T(7.48), 0.03, 0.24], ['m1492', T(8.5), 1.08, 0.24],
   ['m1490', T(10.04), 0.71, 0.3], ['m3005', T(10.3), 0.03, 0.28], ['m3005', T(10.6), 0.03, 0.28], ['m3005', T(11.4), 0.03, 0.28], ['m3005', T(11.65), 0.03, 0.28],
   ['m1489', T(13.2), 0.71, 0.3], ['ding', T(13.7), 0.15, 0.18],
-  ['m1485', T(19.5), 0.14, 0.24], ['m1490', T(19.98), 0.71, 0.3], ['m2350', T(20.2), 0.46, 0.2], ['m1490', T(21.2), 0.71, 0.28], ['m2358', T(21.9), 0.03, 0.28],
+  ['m1485', T(19.5), 0.14, 0.24], ['m1490', T(19.9), 0.71, 0.3], ['m2350', T(20.2), 0.46, 0.2], ['m1490', T(21.2), 0.71, 0.28], ['m2358', T(21.9), 0.03, 0.28],
   ['m1489', T(25.14), 0.71, 0.3], ['m2568', T(25.9), 0, 0.34], ['m2356', T(26.78), 0.05, 0.22], ['m1485', T(27.1), 0.14, 0.3],
   ['m2358', T(27.95), 0.03, 0.28], ['m1490', T(29.7), 0.71, 0.24], ['m1120', T(31.95), 0.1, 0.4],
   ['m2358', T(33.76), 0.03, 0.28], ['m2358', T(33.9), 0.03, 0.28], ['m2358', T(34.04), 0.03, 0.3],
   ['m2903', T(34.85), 0.91, 0.28], ['m2364', T(37.7), 0.01, 0.3], ['ding', T(38.4), 0.15, 0.2],
 ];
 
-export const video: VideoDef = {id: 'belloss-fiber', edit, Beats, sfx, Clip, theme: {ink: G.ink, key: C.yellow, shade: "transparent"}};
+export const video: VideoDef = {id: 'belloss-fiber', edit, Beats, sfx, Clip, capPos, theme: {ink: G.ink, key: C.yellow, shade: "transparent"}};
