@@ -18,8 +18,10 @@ const Captions: React.FC<{edit: EditData; look?: CaptionStyle}> = ({edit, look})
   if (i < 0) return null;
   const c = edit.caps[i], a = Math.floor(c[0].fr);
   if (f > c[c.length - 1].to + 14) return null;
+  const top = look?.top ? look.top(a) : 1330;
+  if (top === null) return null;
   const k = ease(f, a, a + 5);
-  return <div style={{position: 'absolute', left: SAFE.left, right: SAFE.right, top: 1330, height: 100, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: look?.gap ?? 18, transform: `translateY(${(1 - k) * 18}px) scale(${0.94 + 0.06 * k})`}}>
+  return <div style={{position: 'absolute', left: SAFE.left, right: SAFE.right, top, height: 100, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: look?.gap ?? 18, transform: `translateY(${(1 - k) * 18}px) scale(${0.94 + 0.06 * k})`}}>
     {c.map((w, n) => {
       const said = f >= Math.floor(w.fr);
       return <span key={n} style={{...font(70, 92, 850), color: w.key && said ? C.yellow : '#fff', opacity: said ? 1 : 0.55, WebkitTextStroke: `12px ${C.ink}`, paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,.45)', ...look?.word(w, said)}}>{w.t}</span>;

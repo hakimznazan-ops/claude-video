@@ -7,7 +7,7 @@ export type EditData = {fps: number; total: number; segs: {src: number; from_: n
 export type Sfx = [string, number, number, number];
 export type VideoDef = {id: string; edit: EditData; Beats: React.FC; sfx: Sfx[]; zoom?: number[]; musicVolume?: number; captions?: CaptionStyle};
 /** Gaya kapsyen pilihan; tanpa ini guna Archivo + kuning. */
-export type CaptionStyle = {word: (w: Word, said: boolean) => React.CSSProperties; gap?: number};
+export type CaptionStyle = {word: (w: Word, said: boolean) => React.CSSProperties; gap?: number; /** Kedudukan atas kapsyen pada frame itu (lalai 1330); null = sembunyi. */ top?: (f: number) => number | null};
 
 /** Masa dalam footage asal (saat) -> frame dalam edit. Ralat jika saat itu telah dipotong. */
 export const timeline = (edit: EditData) => (src: number) => {
