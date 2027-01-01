@@ -35,7 +35,7 @@ const LANE: [number, number][] = [[14.26, 17.5], [18.0, 18.8], [6.82, 8.05], [8.
 const inside = (fr: number, a: number, b: number) => fr >= T(a + 0.03) - 2 && fr < T(b);
 const capPos: VideoDef['capPos'] = (fr) =>
   inside(fr, 15.2, 16.0) ? {left: 70, top: 598, size: 62} // kotak diangkat sekejap
-  : inside(fr, 2.74, 4.2) ? {left: 690, top: 880, size: 76, stack: true}
+  : inside(fr, 0, 1.3) || inside(fr, 2.74, 4.2) ? {left: 690, top: 880, size: 76, stack: true}
   : LANE.some(([a, b]) => inside(fr, a, b)) ? {left: 70, top: 652, size: 62} : null;
 
 /** Babak penuh skrin: menggantikan footage, bukan menindih label. */
