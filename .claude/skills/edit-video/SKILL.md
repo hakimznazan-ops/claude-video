@@ -30,8 +30,11 @@ description: Edit video talking-head jadi TikTok/Reels dengan Remotion dalam rep
 - Guna warna `C`, font Archivo dan komponen dalam `src/lib.tsx`.
 - Harga atau promosi: tambah nota "Ikut promosi semasa, harga boleh berubah".
 
+- Video recycle: `shots` dalam VideoDef lepaskan visual dari suara (flip, rate, zoom, b-roll). Cari teks lama yang terbakar dalam footage, elak masanya atau tutup dengan kad yang penuh dari frame pertama. Contoh: `src/videos/sling-bag-cordura/`.
+
 ## Bunyi
 - Suara -15 LUFS, muzik -20 LUFS x 0.2 (~19 dB bawah suara). SFX 0.16 hingga 0.4.
 - Lajur ketiga `sfx` ialah saat puncak dalam fail; hentakan jatuh tepat pada frame:
   m2903 impact .91 | m1490 whoosh pantas .71 | m1489 whoosh lembut .71 | m1492 whoosh sinematik 1.08 | m1485 hentakan .14 | m2358, m3005 pop .03 | m2356 notifikasi .05 | m2364 pop keras .01 | m2568 klik 0 | m1120 tick .1 | m2585 suis 0 | m1430 shutter .14 | m2350 sparkle .46 | ding .15
+- Guna muzik lain dari video lepas (1190: compression-singlet, 739: sling-bag-cordura).
 - Muzik lain: tukar `music` dalam plan.json (id dari mixkit.co). Mixkit percuma, bukan library berbayar; beritahu user kalau ditanya.

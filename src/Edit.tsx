@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {C, EditData, SAFE, VideoDef, ease, font} from './lib';
+import {C, EditData, SAFE, Shot, VideoDef, ease, font} from './lib';
 
 // Punch-in selang-seli supaya jump cut nampak sengaja. Paksi di atas supaya muka tak terpotong.
 const ZOOM = [1, 1.06];
@@ -9,6 +9,14 @@ const Clip: React.FC<{v: VideoDef; i: number; dur: number}> = ({v, i, dur}) => {
   const z = (v.zoom?.[i] ?? ZOOM[i % 2]) + interpolate(f, [0, dur], [0, 0.025]);
   return <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 0%'}}>
     <OffthreadVideo muted src={staticFile(`media/${v.id}/talk.mp4`)} trimBefore={Math.round(s.src * v.edit.fps)} style={{width: '100%', height: '100%', filter: 'contrast(1.04) saturate(1.08)'}} />
+  </AbsoluteFill>;
+};
+
+const ShotClip: React.FC<{v: VideoDef; s: Shot}> = ({v, s}) => {
+  const f = useCurrentFrame();
+  const z = (s.zoom ?? 1) + interpolate(f, [0, s.to - s.from], [0, s.push ?? 0.03]) + (s.punch ? ease(f, 0, 7, 0.12, 0) : 0);
+  return <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: `${s.ox ?? 50}% ${s.oy ?? 0}%`}}>
+    <OffthreadVideo muted src={staticFile(`media/${v.id}/talk.mp4`)} trimBefore={Math.round(s.src * v.edit.fps)} playbackRate={s.rate ?? 1} style={{width: '100%', height: '100%', transform: s.flip ? 'scaleX(-1)' : undefined, filter: 'contrast(1.06) saturate(1.1)'}} />
   </AbsoluteFill>;
 };
 
@@ -30,7 +38,7 @@ const Captions: React.FC<{edit: EditData}> = ({edit}) => {
 export const Edit: React.FC<{v: VideoDef; guides?: boolean}> = ({v, guides}) => {
   const mv = v.musicVolume ?? 0.2;
   return <AbsoluteFill style={{background: '#000'}}>
-  {v.edit.segs.map((s, i) => <Sequence key={i} from={s.from_} durationInFrames={s.dur} premountFor={15}><Clip v={v} i={i} dur={s.dur} /></Sequence>)}
+  {v.shots ? v.shots.map((s, i) => <Sequence key={i} from={s.from} durationInFrames={s.to - s.from} premountFor={15}><ShotClip v={v} s={s} /></Sequence>) : v.edit.segs.map((s, i) => <Sequence key={i} from={s.from_} durationInFrames={s.dur} premountFor={15}><Clip v={v} i={i} dur={s.dur} /></Sequence>)}
   <AbsoluteFill style={{background: 'linear-gradient(to bottom, transparent 55%, rgba(30,8,16,.38) 80%)'}} />
   <v.Beats /><Captions edit={v.edit} />
   <Audio src={staticFile(`media/${v.id}/voice.wav`)} />
