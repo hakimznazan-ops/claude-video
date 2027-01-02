@@ -8,7 +8,7 @@ const Clip: React.FC<{v: VideoDef; i: number; dur: number}> = ({v, i, dur}) => {
   const f = useCurrentFrame(), s = v.edit.segs[i];
   const z = (v.zoom?.[i] ?? ZOOM[i % 2]) + interpolate(f, [0, dur], [0, 0.025]);
   return <AbsoluteFill style={{transform: `scale(${v.mirror ? -z : z}, ${z})`, transformOrigin: '50% 0%'}}>
-    <OffthreadVideo muted src={staticFile(`media/${v.id}/talk.mp4`)} trimBefore={Math.round(s.src * v.edit.fps)} style={{width: '100%', height: '100%', filter: 'contrast(1.04) saturate(1.08)'}} />
+    <OffthreadVideo muted src={staticFile(`media/${v.id}/${v.media ?? 'talk'}.mp4`)} trimBefore={Math.round(s.src * v.edit.fps)} style={{width: '100%', height: '100%', filter: 'contrast(1.04) saturate(1.08)'}} />
   </AbsoluteFill>;
 };
 

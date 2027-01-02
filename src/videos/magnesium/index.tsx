@@ -153,9 +153,10 @@ const HowTo: React.FC = () => {
 const Trust: React.FC = () => {
   const f = useCurrentFrame(), a = T(74.3);
   const row: [number, string][] = [[T(75.3), 'Halal'], [T(76.5), 'Cert JAKIM'], [T(78.4), 'KKM']];
-  return <Beat from={a} to={T(79.4)}><Panel at={a} y={985} w={780} title="NHF: ada kelulusan">
+  return <Beat from={a} to={T(79.4)}><Panel at={a} y={975} w={780} title="NHF: ada kelulusan">
     <div style={{display: 'flex', justifyContent: 'space-between'}}>{row.map(([at, t]) => <div key={t} style={{width: 230, height: 150, borderRadius: 18, background: P.soft, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14}}>
       <Tick k={ease(f, at, at + 10)} /><span style={{...font(40, 88, 850), opacity: 0.35 + 0.65 * ease(f, at, at + 6)}}>{t}</span></div>)}</div>
+    <div style={{marginTop: 16, textAlign: 'center', ...font(38, 95, 800), color: P.ink, ...rise(ease(f, row[2][0] + 3, row[2][0] + 12))}}>No. pendaftaran: MAL26026072N</div>
   </Panel></Beat>;
 };
 
@@ -196,5 +197,5 @@ const sfx: Sfx[] = [
   ...[0, 1, 2, 3].map((i): Sfx => ['m2358', T(85.9) + i * 9, 0.03, 0.2]), ['m2903', T(89.84) + 2, 0.91, 0.28], ['m2350', T(90.9), 0.46, 0.18],
 ];
 
-export const video: VideoDef = {id: 'magnesium', edit, Beats, sfx, mirror: true, caption: {size: 50, color: '#C6F25A'},
+export const video: VideoDef = {id: 'magnesium', edit, Beats, sfx, mirror: true, media: 'talk-hd', caption: {size: 50, color: '#C6F25A'},
   zoom: [1.04, 1, 1.06, 1, 1.05, 1, 1.05, 1, 1.05, 1, 1.05, 1, 1.04, 1, 1.04, 1, 1.04, 1, 1, 1.03, 1]};

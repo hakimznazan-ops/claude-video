@@ -7,6 +7,7 @@ export type EditData = {fps: number; total: number; segs: {src: number; from_: n
 export type Sfx = [string, number, number, number];
 export type VideoDef = {id: string; edit: EditData; Beats: React.FC; sfx: Sfx[]; zoom?: number[]; musicVolume?: number;
   /** Balikkan footage kamera depan supaya label boleh dibaca. */ mirror?: boolean;
+  /** Nama fail footage tanpa .mp4 (lalai talk; talk-hd dari scripts/grade.sh). */ media?: string;
   caption?: {size?: number; color?: string}};
 
 /** Masa dalam footage asal (saat) -> frame dalam edit. Ralat jika saat itu telah dipotong. */
